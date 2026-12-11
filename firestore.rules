@@ -58,22 +58,38 @@ service cloud.firestore {
     }
 
     /* ---------------------------------------------------------- payments */
+
+    // A payment proof as a student may write it: their own, 'pending', stored
+    // at "<uid>_<courseId>" so the course it unlocks always matches its id,
+    // for a published course at that course's current price and title, and
+    // with no review fields (those are the admin's to set).
+    function isValidStudentPayment(paymentId) {
+      let p = request.resource.data;
+      let coursePath = /databases/$(database)/documents/courses/$(p.courseId);
+      return signedIn()
+        && p.userId == request.auth.uid
+        && paymentId == request.auth.uid + '_' + p.courseId
+        && p.status == 'pending'
+        && exists(coursePath)
+        && get(coursePath).data.published == true
+        && p.amount == get(coursePath).data.price
+        && p.courseTitle == get(coursePath).data.title
+        && !p.keys().hasAny(['adminNote', 'reviewedAt', 'reviewedBy']);
+    }
+
     match /payments/{paymentId} {
       allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
 
-      // A student submits their own proof, always as 'pending', at the
-      // deterministic id "<uid>_<courseId>".
-      allow create: if signedIn()
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.status == 'pending'
-        && paymentId == request.auth.uid + '_' + request.resource.data.courseId;
+      allow create: if isValidStudentPayment(paymentId);
 
-      // A student may only resubmit after a rejection; status stays 'pending'.
+      // A student may only resubmit their own rejected proof, and the
+      // resubmission must pass the same checks as a first submission, so it
+      // cannot be pointed at another course, user or amount.
       allow update: if isAdmin()
         || (signedIn()
             && resource.data.userId == request.auth.uid
             && resource.data.status == 'rejected'
-            && request.resource.data.status == 'pending');
+            && isValidStudentPayment(paymentId));
 
       allow delete: if isAdmin();
     }
