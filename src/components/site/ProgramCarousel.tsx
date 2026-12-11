@@ -19,7 +19,7 @@ const ICONS: Record<string, typeof Building2> = {
   'architecture-cadd': Compass,
 };
 
-/** Horizontal card carousel with a progress bar and round prev / next arrows. */
+/** Horizontal program cards with a progress bar and prev / next arrows. */
 export function ProgramCarousel({ items }: { items: CarouselItem[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -37,36 +37,9 @@ export function ProgramCarousel({ items }: { items: CarouselItem[] }) {
 
   return (
     <div>
-      <div className="flex items-center gap-4">
-        <div className="relative h-[2px] w-40 bg-neutral-300">
-          <span
-            className="absolute inset-y-0 left-0 bg-neutral-950 transition-all duration-500"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-        <div className="ml-auto flex gap-2">
-          <button
-            onClick={() => go(-1)}
-            disabled={active === 0}
-            aria-label="Previous"
-            className="grid h-9 w-9 place-items-center rounded-full border border-neutral-400 text-neutral-800 transition hover:bg-neutral-950 hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-neutral-800"
-          >
-            <ArrowLeft size={15} />
-          </button>
-          <button
-            onClick={() => go(1)}
-            disabled={active === items.length - 1}
-            aria-label="Next"
-            className="grid h-9 w-9 place-items-center rounded-full border border-neutral-400 text-neutral-800 transition hover:bg-neutral-950 hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-neutral-800"
-          >
-            <ArrowRight size={15} />
-          </button>
-        </div>
-      </div>
-
       <div
         ref={track}
-        className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x gap-5 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((p, i) => {
           const Icon = ICONS[p.slug] ?? Layers;
@@ -76,33 +49,70 @@ export function ProgramCarousel({ items }: { items: CarouselItem[] }) {
               key={p.slug}
               href={`/programs/${p.slug}`}
               onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
               className={cn(
-                'flex h-[300px] w-[260px] shrink-0 snap-start flex-col rounded-2xl p-6 transition-colors duration-300',
+                'group relative flex h-[320px] w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl p-7 transition-all duration-300',
                 on
-                  ? 'bg-neutral-800 text-white'
-                  : 'border border-neutral-200 bg-white text-neutral-950',
+                  ? 'bg-gradient-to-br from-brand-600 to-brand-900 text-white shadow-lift'
+                  : 'border border-slate-200 bg-white text-slate-900 hover:border-brand-200',
               )}
             >
+              <div
+                className={cn(
+                  'pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full transition-opacity',
+                  on ? 'bg-white/10 opacity-100' : 'opacity-0',
+                )}
+              />
               <span
                 className={cn(
-                  'grid h-11 w-11 place-items-center rounded-full',
-                  on ? 'bg-white/15 text-white' : 'bg-neutral-950 text-white',
+                  'grid h-12 w-12 place-items-center rounded-2xl transition-colors',
+                  on ? 'bg-white/15 text-accent-300' : 'bg-brand-50 text-brand-600',
                 )}
               >
-                <Icon size={18} />
+                <Icon size={22} />
               </span>
-              <h3 className="mt-auto text-[16px] font-semibold">{p.name}</h3>
+              <h3 className="mt-auto font-display text-[19px] font-bold">{p.name}</h3>
               <p
                 className={cn(
-                  'mt-2 line-clamp-3 text-[12.5px] leading-relaxed',
-                  on ? 'text-neutral-300' : 'text-neutral-500',
+                  'mt-2 line-clamp-3 text-[13.5px] leading-relaxed',
+                  on ? 'text-brand-100' : 'text-slate-500',
                 )}
               >
                 {p.body}
               </p>
+              <span
+                className={cn(
+                  'mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold transition-all group-hover:gap-2.5',
+                  on ? 'text-accent-300' : 'text-brand-600',
+                )}
+              >
+                Explore program <ArrowRight size={14} />
+              </span>
             </Link>
           );
         })}
+      </div>
+
+      <div className="mt-6 flex items-center gap-4">
+        <div className="relative h-1 w-48 overflow-hidden rounded-full bg-slate-200">
+          <span
+            className="absolute inset-y-0 left-0 rounded-full bg-brand-600 transition-all duration-500"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+        <div className="ml-auto flex gap-2">
+          {([-1, 1] as const).map((dir) => (
+            <button
+              key={dir}
+              onClick={() => go(dir)}
+              disabled={dir === -1 ? active === 0 : active === items.length - 1}
+              aria-label={dir === -1 ? 'Previous program' : 'Next program'}
+              className="grid h-11 w-11 place-items-center rounded-full border border-slate-300 text-slate-700 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white disabled:opacity-35 disabled:hover:border-slate-300 disabled:hover:bg-transparent disabled:hover:text-slate-700"
+            >
+              {dir === -1 ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

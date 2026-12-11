@@ -84,6 +84,10 @@ const config: Config = {
         shimmer: {
           '100%': { transform: 'translateX(100%)' },
         },
+        grow: {
+          '0%': { width: '0%' },
+          '100%': { width: '100%' },
+        },
       },
       animation: {
         'fade-up': 'fade-up .6s cubic-bezier(.21,.6,.35,1) both',

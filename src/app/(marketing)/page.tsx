@@ -1,194 +1,225 @@
 import Link from 'next/link';
-import { ArrowRight, Award, BookOpenCheck, Globe2, Users } from 'lucide-react';
+import Image from 'next/image';
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  BookOpenCheck,
+  CreditCard,
+  GraduationCap,
+  Layers,
+  MonitorPlay,
+  MousePointerClick,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import { programs } from '@/content/programs';
+import { site } from '@/content/site';
+import { HeroCarousel } from '@/components/site/HeroCarousel';
 import { ProgramCarousel } from '@/components/site/ProgramCarousel';
+import { FeaturedCourses } from '@/components/site/FeaturedCourses';
+import { DraftingGraphic } from '@/components/site/HeroGraphics';
 
 /* Shared layout helpers ---------------------------------------------------- */
-const wrap = 'mx-auto w-full max-w-[1320px] px-5 sm:px-8';
-const label = 'text-[11.5px] font-semibold uppercase tracking-[0.08em] text-neutral-950';
-const h2 = 'text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-neutral-950 sm:text-[44px]';
-const lead = 'text-[14px] leading-[1.6] text-neutral-700';
-const pillDark =
-  'inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-[13px] font-medium text-white transition hover:bg-neutral-800';
+const wrap = 'mx-auto w-full max-w-[1280px] px-5 sm:px-8';
+const eyebrow =
+  'inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-brand-700';
+const h2 =
+  'mt-4 text-balance font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-slate-900 sm:text-[40px]';
+const lead = 'text-[16px] leading-relaxed text-slate-600';
+
+const STATS = [
+  { icon: Layers, value: '19+', label: 'Software solutions taught' },
+  { icon: GraduationCap, value: '5', label: 'Specialised CADD programs' },
+  { icon: BookOpenCheck, value: '100%', label: 'Practical, project-based' },
+  { icon: Award, value: 'Intl.', label: 'Recognised certificate' },
+];
+
+const SOFTWARE = [
+  'AutoCAD',
+  'Revit',
+  'StaadPro',
+  'ETABS',
+  'SAP 2000',
+  '3ds Max',
+  'SketchUp',
+  'SolidWorks',
+  'CATIA',
+  'ANSYS',
+  'Creo',
+  'Inventor',
+  'Primavera',
+  'MS Project',
+  'AutoCAD Electrical',
+  'MXROAD',
+];
+
+const STEPS = [
+  {
+    icon: MousePointerClick,
+    title: 'Choose a course',
+    body: 'Browse the catalog, watch free preview lessons and pick the course that fits your goal.',
+  },
+  {
+    icon: CreditCard,
+    title: 'Pay by UPI',
+    body: 'Scan the QR or use the UPI ID, then submit your UTR number and payment screenshot.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Get verified',
+    body: 'Our team verifies your payment within 24 working hours and unlocks every lesson.',
+  },
+  {
+    icon: MonitorPlay,
+    title: 'Learn & get certified',
+    body: 'Learn at your own pace, track your progress and earn a hologram-verified certificate.',
+  },
+];
 
 const WHY = [
   {
-    icon: Globe2,
-    title: 'Industry Software',
+    icon: Layers,
+    title: 'Industry software',
     body: 'Hands-on training on AutoCAD, Revit, StaadPro, ETABS, SolidWorks, CATIA, Primavera and more.',
   },
   {
     icon: Users,
-    title: 'Qualified Instructors',
+    title: 'Qualified instructors',
     body: 'Learn from experienced faculty who bring real project practice into every class.',
   },
   {
     icon: BookOpenCheck,
-    title: 'Project-Based Learning',
+    title: 'Project-based learning',
     body: 'Class room activities supplemented by practice sessions, projects and world class course material.',
   },
   {
     icon: Award,
-    title: 'Recognised Certificate',
+    title: 'Recognised certificate',
     body: 'Hologram-verified CADD Software International Certificate — a true testimony of skill.',
   },
 ];
 
-const SOLUTIONS = [
-  { title: 'AutoCAD 2D & 3D', body: 'Drafting, detailing and 3D modelling for civil and mechanical drawings.', img: '/cadd1.jpg', pos: '30% 40%' },
-  { title: 'Revit Architecture', body: 'BIM workflows from floor plans to sections, elevations and schedules.', img: '/cadd2.png', pos: '50% 30%' },
-  { title: 'StaadPro & ETABS', body: 'Structural analysis and design of buildings, frames and RCC members.', img: '/cadd2.png', pos: '20% 70%' },
-  { title: 'SolidWorks & CATIA', body: 'Part modelling, assemblies and production drawings for product design.', img: '/cadd1.jpg', pos: '70% 30%' },
-  { title: 'Primavera & MS Project', body: 'Planning, scheduling and controlling real engineering projects.', img: '/cadd1.jpg', pos: '15% 80%' },
-  { title: '3ds Max Visualisation', body: 'Photo-realistic rendering and walkthroughs of architectural designs.', img: '/cadd2.png', pos: '80% 50%' },
-];
-
 export default function HomePage() {
   return (
-    <div className="bg-white font-sans text-neutral-950 antialiased">
-      {/* =============================================================== HERO */}
-      <section className="pt-12 sm:pt-16">
-        <div className={`${wrap} grid gap-8 lg:grid-cols-[1fr_300px] lg:items-start`}>
-          <h1 className="text-[44px] font-medium leading-[1.04] tracking-[-0.03em] sm:text-[64px] lg:text-[84px]">
-            Let&apos;s Build Your
-            <br />
-            Engineering Career
-          </h1>
-          <div className="lg:pt-3">
-            <p className={lead}>
-              We provide reliable CADD training whenever you need it. With us, you get industry
-              software, practical projects, and confidence at every step.
-            </p>
-            <Link href="/courses" className={`${pillDark} mt-6`}>
-              Learn More
-            </Link>
-          </div>
-        </div>
+    <div className="bg-white text-slate-900 antialiased">
+      <HeroCarousel />
 
-        <div className="mt-10 sm:mt-12">
-          <img
-            src="/cadd1.jpg"
-            alt="Engineer working on a CAD drawing"
-            className="h-[300px] w-full object-cover sm:h-[440px] lg:h-[520px]"
-            style={{ objectPosition: '50% 35%' }}
-          />
-        </div>
-      </section>
-
-      {/* ====================================================== WHY CHOOSE US */}
-      <section className="bg-neutral-100 py-16 sm:py-24">
+      {/* ============================================================ STATS */}
+      <section className="relative z-10 -mt-14">
         <div className={wrap}>
-          <p className={label}>/Why Choose Us</p>
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
-            <h2 className={h2}>
-              We specialize in providing
-              <br className="hidden sm:block" /> reliable and practical training
-            </h2>
-            <p className={lead}>
-              Whether you need to start a design career, upgrade your skills, or prepare for a job
-              in engineering, we&apos;re here to help you achieve your goals with precision and
-              speed.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY.map((w) => (
-              <div key={w.title}>
-                <w.icon size={18} strokeWidth={1.6} />
-                <h3 className="mt-4 text-[16px] font-semibold">{w.title}</h3>
-                <p className="mt-2 text-[13px] leading-[1.6] text-neutral-600">{w.body}</p>
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-soft lg:grid-cols-4">
+            {STATS.map((s) => (
+              <div key={s.label} className="flex items-center gap-4 bg-white p-5 sm:p-7">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lift">
+                  <s.icon size={20} />
+                </span>
+                <div>
+                  <p className="font-display text-[26px] font-bold leading-none tracking-tight sm:text-[30px]">
+                    {s.value}
+                  </p>
+                  <p className="mt-1.5 text-[12.5px] leading-snug text-slate-500 sm:text-[13.5px]">
+                    {s.label}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ========================================================== EXPERTISE */}
-      <section className="py-16 sm:py-24">
-        <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center`}>
-          <div>
-            <p className={label}>/Our Expertise</p>
-            <h2 className={`${h2} mt-6`}>
-              Engineering Expertise
-              <br /> You Can Build On
-            </h2>
-            <p className={`${lead} mt-5 max-w-md`}>
-              CADD Software Training Services creates skilled human resources in computer aided
-              design, engineering and product lifecycle management — get started now.
-            </p>
-            <Link href="/register" className={`${pillDark} mt-7`}>
-              Get Started <ArrowRight size={14} />
+      {/* ========================================================= SOFTWARE */}
+      <section className="py-14 sm:py-16">
+        <p className="text-center text-[12px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+          Software you will master
+        </p>
+        <div className="mask-fade-x mt-6 overflow-hidden">
+          <ul className="flex w-max animate-marquee gap-3 motion-reduce:animate-none">
+            {[...SOFTWARE, ...SOFTWARE].map((s, i) => (
+              <li
+                key={`${s}-${i}`}
+                aria-hidden={i >= SOFTWARE.length}
+                className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[14.5px] font-semibold text-slate-700"
+              >
+                <span className="h-2 w-2 rounded-full bg-gradient-to-br from-brand-500 to-accent-400" />
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ========================================================== COURSES */}
+      <section className="bg-slate-50 py-16 sm:py-24">
+        <div className={wrap}>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className={eyebrow}>Online courses</span>
+              <h2 className={h2}>Start learning today</h2>
+              <p className={`${lead} mt-4`}>
+                Recorded video courses taught by our faculty. Enroll online and learn at your own
+                pace — every lesson unlocks once your payment is verified.
+              </p>
+            </div>
+            <Link
+              href="/courses"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 text-[14px] font-semibold text-slate-800 transition hover:border-brand-500 hover:text-brand-700"
+            >
+              View all courses <ArrowRight size={15} />
             </Link>
           </div>
-          <div className="overflow-hidden rounded-2xl bg-neutral-200 p-3">
-            <img
-              src="/cadd2.png"
-              alt="Building section drawing"
-              className="h-[280px] w-full rounded-xl object-cover grayscale sm:h-[380px]"
-            />
+          <div className="mt-12">
+            <FeaturedCourses />
           </div>
         </div>
       </section>
 
-      {/* ========================================================== SOLUTIONS */}
-      <section className="bg-neutral-100 py-16 sm:py-24">
-        <div className={wrap}>
-          <p className={label}>/Our Courses</p>
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
-            <h2 className={h2}>
-              Comprehensive Training
-              <br /> Solutions
-            </h2>
-            <div>
-              <p className={lead}>
-                We offer a comprehensive range of courses designed to meet the diverse needs of
-                students and working professionals.
-              </p>
-              <Link href="/courses" className={`${pillDark} mt-5`}>
-                See All
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SOLUTIONS.map((s) => (
-              <Link
-                key={s.title}
-                href="/courses"
-                className="group relative h-[240px] overflow-hidden rounded-2xl bg-neutral-900"
-              >
-                <img
-                  src={s.img}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  style={{ objectPosition: s.pos }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <h3 className="text-[15px] font-semibold">{s.title}</h3>
-                  <p className="mt-1.5 text-[12px] leading-relaxed text-neutral-200">{s.body}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================== PROGRAMS */}
+      {/* ===================================================== HOW IT WORKS */}
       <section className="py-16 sm:py-24">
         <div className={wrap}>
-          <p className={label}>/Programs</p>
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
-            <h2 className={h2}>
-              Programs for Every
-              <br /> Engineering Field
-            </h2>
+          <div className="mx-auto max-w-2xl text-center">
+            <span className={eyebrow}>How it works</span>
+            <h2 className={h2}>From enrollment to certificate in four steps</h2>
+          </div>
+          <div className="relative mt-14">
+            <div
+              aria-hidden
+              className="absolute left-[12%] right-[12%] top-[60px] hidden h-px bg-gradient-to-r from-brand-200 via-brand-400 to-accent-400 lg:block"
+            />
+          <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s, i) => (
+              <li
+                key={s.title}
+                className="relative rounded-3xl border border-slate-200 bg-white p-7 text-center transition hover:-translate-y-1 hover:shadow-soft"
+              >
+                <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lift">
+                  <s.icon size={26} />
+                  <span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-accent-400 text-[12px] font-bold text-ink-900">
+                    {i + 1}
+                  </span>
+                </span>
+                <h3 className="mt-6 font-display text-[18px] font-bold">{s.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-slate-600">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================= PROGRAMS */}
+      <section className="overflow-hidden bg-slate-50 py-16 sm:py-24">
+        <div className={wrap}>
+          <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:items-end">
+            <div>
+              <span className={eyebrow}>Classroom programs</span>
+              <h2 className={h2}>Programs for every engineering field</h2>
+            </div>
             <p className={lead}>
-              At CADD Software, we understand that every discipline has unique design challenges.
-              That&apos;s why we offer customised programs for a wide range of streams.
+              Every discipline has unique design challenges. That&apos;s why we offer customised
+              programs for a wide range of streams.
             </p>
           </div>
-
           <div className="mt-12">
             <ProgramCarousel
               items={programs.map((p) => ({ slug: p.slug, name: p.name, body: p.intro[0] }))}
@@ -197,52 +228,98 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ======================================================== TECHNOLOGY */}
-      <section className="bg-neutral-100 py-16 sm:py-24">
-        <div className={wrap}>
-          <p className={label}>/Technology</p>
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
-            <h2 className={h2}>
-              Training Technology
-              <br /> that Moves You
-            </h2>
-            <p className={lead}>
-              We leverage the latest software technology to improve the way our students learn —
-              recorded video lessons, online enrollment and progress tracking.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-neutral-300 sm:grid-cols-4">
-            {[
-              ['19+', 'Software solutions taught'],
-              ['5', 'Specialised CADD programs'],
-              ['100%', 'Practical, project-based'],
-              ['Intl.', 'Recognised certificate'],
-            ].map(([v, t]) => (
-              <div key={t} className="bg-white p-7">
-                <p className="text-[40px] font-medium tracking-[-0.02em]">{v}</p>
-                <p className="mt-1 text-[13px] text-neutral-600">{t}</p>
+      {/* ========================================================== WHY US */}
+      <section className="py-16 sm:py-24">
+        <div className={`${wrap} grid items-center gap-14 lg:grid-cols-2`}>
+          <div className="relative">
+            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-100 via-white to-accent-100" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-soft">
+              <Image
+                src="/cadd1.jpg"
+                alt="Student working on a CAD drawing"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/25 to-transparent" />
+            </div>
+            <div className="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft sm:left-8">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+                <BadgeCheck size={22} />
+              </span>
+              <div>
+                <p className="text-[14px] font-bold">Hologram-verified</p>
+                <p className="text-[12.5px] text-slate-500">International certificate</p>
               </div>
-            ))}
+            </div>
+            <div className="absolute -right-3 top-6 hidden items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft sm:flex">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-700">
+                <ShieldCheck size={22} />
+              </span>
+              <div>
+                <p className="text-[14px] font-bold">Govt. registered</p>
+                <p className="text-[12.5px] text-slate-500">MSME · ASCB · IRQAO</p>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-neutral-950 px-7 py-8 text-white sm:px-10">
-            <p className="max-w-xl text-[22px] font-medium leading-snug tracking-[-0.01em]">
-              Ready to move your engineering career forward?
+          <div>
+            <span className={eyebrow}>Why choose us</span>
+            <h2 className={h2}>Reliable, practical training that builds careers</h2>
+            <p className={`${lead} mt-4`}>
+              Whether you need to start a design career, upgrade your skills, or prepare for a job
+              in engineering, we&apos;re here to help you achieve your goals with precision and
+              speed.
             </p>
-            <div className="flex gap-2.5">
-              <Link
-                href="/register"
-                className="rounded-full bg-white px-5 py-2.5 text-[13px] font-medium text-neutral-950 transition hover:bg-neutral-200"
-              >
-                Enroll Now
-              </Link>
-              <Link
-                href="/contact"
-                className="rounded-full border border-white/50 px-5 py-2.5 text-[13px] font-medium transition hover:bg-white hover:text-neutral-950"
-              >
-                Contact Us
-              </Link>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              {WHY.map((w) => (
+                <div key={w.title} className="flex gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                    <w.icon size={20} />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[16px] font-bold">{w.title}</h3>
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">{w.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================= CTA */}
+      <section className="pb-20 sm:pb-24">
+        <div className={wrap}>
+          <div className="relative isolate overflow-hidden rounded-[2rem] border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-accent-50 px-7 py-14 sm:px-14 sm:py-16">
+            <div className="absolute inset-0 -z-10 bg-grid-light [background-size:40px_40px]" />
+            <div className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-brand-200/60 blur-[100px]" />
+            <div className="absolute -bottom-24 left-10 -z-10 h-72 w-72 rounded-full bg-accent-200/50 blur-[100px]" />
+            <div className="grid items-center gap-10 lg:grid-cols-[1fr_300px]">
+              <div>
+                <h2 className="text-balance font-display text-[28px] font-bold leading-tight text-slate-900 sm:text-[38px]">
+                  Ready to move your engineering career forward?
+                </h2>
+                <p className="mt-3 max-w-xl text-[16px] text-slate-600">
+                  Talk to our advisors on {site.phones[0]} ({site.phoneHours}) or create your free
+                  account and start with a preview lesson.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href="/register"
+                    className="inline-flex h-12 items-center gap-2 rounded-xl bg-brand-600 px-6 text-[15px] font-semibold text-white shadow-lift transition hover:bg-brand-700"
+                  >
+                    Enroll Now <ArrowRight size={16} />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-12 items-center rounded-xl border border-slate-300 bg-white px-6 text-[15px] font-semibold text-slate-800 transition hover:border-brand-500 hover:text-brand-700"
+                  >
+                    Contact Us
+                  </Link>
+                </div>
+              </div>
+              <DraftingGraphic className="hidden w-full lg:block" />
             </div>
           </div>
         </div>
