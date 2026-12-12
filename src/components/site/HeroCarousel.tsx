@@ -117,36 +117,23 @@ const INTERVAL = 6500;
 /** Light full-width hero carousel: copy on the left, a blueprint illustration on the right. */
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
   const touchX = useRef<number | null>(null);
   const count = SLIDES.length;
 
   const go = useCallback((i: number) => setIndex(((i % count) + count) % count), [count]);
 
+  // Always auto-advance. Any manual change (arrow, dot, swipe, key) resets the
+  // timer because the effect re-runs whenever the index changes.
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
-  useEffect(() => {
-    if (paused || reduced) return;
     const t = window.setTimeout(() => go(index + 1), INTERVAL);
     return () => window.clearTimeout(t);
-  }, [index, paused, reduced, go]);
+  }, [index, go]);
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Highlights"
       className="relative isolate overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white text-slate-900"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') go(index + 1);
         if (e.key === 'ArrowLeft') go(index - 1);
@@ -243,14 +230,14 @@ export function HeroCarousel() {
                 onClick={() => go(i)}
                 aria-label={`Show slide ${i + 1}: ${s.kicker}`}
                 aria-current={i === index}
-                className="group relative h-1.5 w-10 overflow-hidden rounded-full bg-slate-200 sm:w-14"
+                className="group relative h-1.5 w-10 overflow-hidden rounded-full bg-slate-200 outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 sm:w-14"
               >
                 <span
                   key={i === index ? `on-${index}` : 'off'}
                   className={cn(
                     'absolute inset-y-0 left-0 rounded-full bg-brand-600',
                     i === index ? 'w-full' : 'w-0 group-hover:w-1/3',
-                    i === index && !paused && !reduced && 'animate-[grow_6.5s_linear_both]',
+                    i === index && 'animate-[grow_6.5s_linear_both]',
                   )}
                 />
               </button>
@@ -263,14 +250,14 @@ export function HeroCarousel() {
             <button
               onClick={() => go(index - 1)}
               aria-label="Previous slide"
-              className="grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-slate-700 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+              className="grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-slate-700 outline-none transition hover:border-brand-600 hover:bg-brand-600 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2"
             >
               <ChevronLeft size={18} />
             </button>
             <button
               onClick={() => go(index + 1)}
               aria-label="Next slide"
-              className="grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-slate-700 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+              className="grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-slate-700 outline-none transition hover:border-brand-600 hover:bg-brand-600 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2"
             >
               <ChevronRight size={18} />
             </button>
