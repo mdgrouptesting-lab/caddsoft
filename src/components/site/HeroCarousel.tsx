@@ -113,7 +113,7 @@ const SLIDES: Slide[] = [
 ];
 
 /** How long each slide stays on screen, in milliseconds. */
-const INTERVAL = 2500;
+const INTERVAL = 3000;
 
 /** Light full-width hero carousel: copy on the left, a blueprint illustration on the right. */
 export function HeroCarousel() {
@@ -238,7 +238,7 @@ export function HeroCarousel() {
                   className={cn(
                     'absolute inset-y-0 left-0 rounded-full bg-brand-600',
                     i === index ? 'w-full' : 'w-0 group-hover:w-1/3',
-                    i === index && 'animate-[grow_2.5s_linear_both]',
+                    i === index && 'animate-[grow_3s_linear_both]',
                   )}
                   // keep the progress bar in step with INTERVAL
                   style={i === index ? { animationDuration: `${INTERVAL}ms` } : undefined}
