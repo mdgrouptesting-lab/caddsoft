@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import {
   BookMarked,
   CreditCard,
+  Layers,
   LayoutDashboard,
   MessageSquare,
   Settings,
@@ -40,6 +41,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const links: NavLink[] = [
     { label: 'Overview', href: '/admin', icon: LayoutDashboard, exact: true },
+    { label: 'Programs', href: '/admin/programs', icon: Layers },
     { label: 'Courses', href: '/admin/courses', icon: BookMarked },
     { label: 'Payments', href: '/admin/payments', icon: CreditCard, badge: pendingPayments },
     { label: 'Students', href: '/admin/students', icon: Users },

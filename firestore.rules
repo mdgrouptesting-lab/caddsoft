@@ -57,6 +57,12 @@ service cloud.firestore {
       }
     }
 
+    /* ---------------------------------------------------------- programs */
+    match /programs/{slug} {
+      allow read: if true;          // public program pages
+      allow create, update, delete: if isAdmin();
+    }
+
     /* ---------------------------------------------------------- payments */
 
     // A payment proof as a student may write it: their own, 'pending', stored

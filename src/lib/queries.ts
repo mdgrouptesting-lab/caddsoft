@@ -19,7 +19,15 @@ import {
   type FirestoreError,
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '@/lib/firebase';
-import type { Course, Enrollment, Lesson, Payment, PaymentSettings, UserProfile } from '@/lib/types';
+import type {
+  Course,
+  Enrollment,
+  Lesson,
+  Payment,
+  PaymentSettings,
+  Program,
+  UserProfile,
+} from '@/lib/types';
 
 
 /**
@@ -105,6 +113,18 @@ export async function fetchCourseById(id: string): Promise<Course | null> {
   if (!isFirebaseConfigured) return null;
   const snap = await getDoc(doc(db, 'courses', id));
   return snap.exists() ? mapDoc<Course>(snap.id, snap.data()) : null;
+}
+
+/* ----------------------------------------------------------------- Programs */
+
+export function watchPrograms(cb: (programs: Program[]) => void) {
+  if (!isFirebaseConfigured) {
+    cb([]);
+    return () => undefined;
+  }
+  return listen(query(collection(db, 'programs'), orderBy('order', 'asc')), (snap) =>
+    cb(snap.docs.map((d) => d.data() as Program)),
+  );
 }
 
 /* ------------------------------------------------------------------ Lessons */

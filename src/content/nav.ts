@@ -1,5 +1,3 @@
-import { programs } from './programs';
-
 export interface NavChild {
   label: string;
   href: string;
@@ -88,6 +86,7 @@ export const mainNav: NavItem[] = [
   { label: 'Career', href: '/career', secondary: true },
 ];
 
+/** The footer adds a Programs column from Firestore between these two. */
 export const footerNav = [
   {
     title: 'Company',
@@ -98,10 +97,6 @@ export const footerNav = [
       { label: 'Franchise', href: '/franchise' },
       { label: 'Contact Us', href: '/contact' },
     ],
-  },
-  {
-    title: 'Programs',
-    links: programs.map((p) => ({ label: p.name, href: `/programs/${p.slug}` })),
   },
   {
     title: 'Students',

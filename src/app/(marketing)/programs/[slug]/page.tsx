@@ -6,10 +6,10 @@ import { PageHero } from '@/components/site/PageHero';
 import { ProgramCourses } from '@/components/site/ProgramCourses';
 import { SoftwareTabs } from '@/components/site/SoftwareTabs';
 import { LinkButton, Section } from '@/components/ui';
-import { getProgram, programs } from '@/content/programs';
+import { fetchPrograms } from '@/lib/programs';
 
-export function generateStaticParams() {
-  return programs.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await fetchPrograms()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -18,14 +18,15 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const program = getProgram(slug);
+  const program = (await fetchPrograms()).find((p) => p.slug === slug);
   if (!program) return { title: 'Program not found' };
-  return { title: program.heading, description: program.intro[0].slice(0, 160) };
+  return { title: program.heading, description: program.intro[0]?.slice(0, 160) };
 }
 
 export default async function ProgramPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const program = getProgram(slug);
+  const programs = await fetchPrograms();
+  const program = programs.find((p) => p.slug === slug);
   if (!program) notFound();
 
   return (

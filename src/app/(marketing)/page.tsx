@@ -13,8 +13,8 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
-import { programs } from '@/content/programs';
 import { site } from '@/content/site';
+import { fetchPrograms } from '@/lib/programs';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
 import { ProgramCarousel } from '@/components/site/ProgramCarousel';
 import { LiveClassesBanner } from '@/components/site/LiveClassesBanner';
@@ -29,9 +29,9 @@ const h2 =
   'mt-4 text-balance font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-slate-900 sm:text-[40px]';
 const lead = 'text-[16px] leading-relaxed text-slate-600';
 
-const STATS = [
+const statsFor = (programCount: number) => [
   { icon: Layers, value: '19+', label: 'Software solutions taught' },
-  { icon: GraduationCap, value: String(programs.length), label: 'Specialised programs' },
+  { icon: GraduationCap, value: String(programCount), label: 'Specialised programs' },
   { icon: BookOpenCheck, value: '100%', label: 'Practical, project-based' },
   { icon: Award, value: 'Intl.', label: 'Recognised certificate' },
 ];
@@ -101,7 +101,9 @@ const WHY = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const programs = await fetchPrograms();
+
   return (
     <div className="bg-white text-slate-900 antialiased">
       <HeroCarousel />
@@ -110,7 +112,7 @@ export default function HomePage() {
       <section className="relative z-10 -mt-14">
         <div className={wrap}>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-soft lg:grid-cols-4">
-            {STATS.map((s) => (
+            {statsFor(programs.length).map((s) => (
               <div key={s.label} className="flex items-center gap-4 bg-white p-5 sm:p-7">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lift">
                   <s.icon size={20} />
@@ -225,7 +227,7 @@ export default function HomePage() {
           </div>
           <div className="mt-12">
             <ProgramCarousel
-              items={programs.map((p) => ({ slug: p.slug, name: p.name, body: p.intro[0] }))}
+              items={programs.map((p) => ({ slug: p.slug, name: p.name, body: p.intro[0] ?? '' }))}
             />
           </div>
         </div>

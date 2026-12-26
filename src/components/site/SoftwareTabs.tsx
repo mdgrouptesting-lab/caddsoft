@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
-import type { SoftwareTopic } from '@/content/programs';
+import type { SoftwareTopic } from '@/lib/types';
 import { cn, slugify } from '@/lib/utils';
 
 export function SoftwareTabs({ software }: { software: SoftwareTopic[] }) {

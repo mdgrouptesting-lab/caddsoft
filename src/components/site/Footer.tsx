@@ -2,10 +2,21 @@ import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { footerNav } from '@/content/nav';
 import { site } from '@/content/site';
+import { fetchPrograms } from '@/lib/programs';
 import { Logo } from './Logo';
 
-export function Footer() {
+export async function Footer() {
   const year = new Date().getFullYear();
+  const programs = await fetchPrograms();
+  const [company, ...rest] = footerNav;
+  const columns = [
+    company,
+    {
+      title: 'Programs',
+      links: programs.map((p) => ({ label: p.name, href: `/programs/${p.slug}` })),
+    },
+    ...rest,
+  ];
 
   return (
     <footer className="border-t border-slate-800 bg-ink-950 text-slate-400">
@@ -19,7 +30,7 @@ export function Footer() {
             <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed">{site.whoWeAre}</p>
           </div>
 
-          {footerNav.map((col) => (
+          {columns.map((col) => (
             <div key={col.title}>
               <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-400">
                 {col.title}

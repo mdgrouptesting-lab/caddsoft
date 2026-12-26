@@ -41,6 +41,7 @@ and Student Verification. The design is new.
 
 - Overview with revenue, pending queue and recent courses
 - **Courses** — create / edit / publish / delete, upload thumbnails
+- **Programs** — create / edit / delete programs; renaming one updates its courses
 - **Lessons** — upload videos straight to Cloudinary, reorder, mark free previews
 - **Payments** — see the screenshot and UTR side by side, approve (unlocks the course
   automatically) or reject with a reason
@@ -178,6 +179,8 @@ payments/{uid}_{courseId}       userId, userName, userEmail, courseId, courseTit
                                 utr, screenshotUrl, status, note, adminNote, reviewedAt/By
 enrollments/{uid}_{courseId}    userId, courseId, paymentId, active, enrolledAt,
                                 progress: { lessonId: true }
+programs/{slug}                 slug, name, breadcrumb, heading, intro[], softwareNote, software[],
+                                order. A course belongs to the program named in its `category`
 settings/payment                upiId, accountName, qrImageUrl, bankName, accountNumber,
                                 ifsc, instructions, supportPhone
 certificates/{registrationNo}   registrationNo, studentName, courseName, grade, issuedOn, valid
@@ -189,8 +192,8 @@ franchiseApplications/{id}      the full franchise form, plus handled
 admin-only. Add certificates from the Firestore console using the registration number as the
 document id. Use dashes in the number (`CSTS-2026-0001`), because Firestore ids cannot contain `/`.
 
-`scripts/demo-data.json` lists the demo courses and certificates loaded into the database. Each of
-those records has `demo: true`, so they are easy to find and remove.
+Programs, courses, lessons and certificates live only in Firestore. Demo records there have
+`demo: true`, so they are easy to find and remove.
 
 ---
 
@@ -211,11 +214,11 @@ src/
     ui/                Button, Input, Field, Badge, Section, FileUpload, …
   content/
     site.ts            every piece of copy from the original site
-    programs.ts        the five programs and all software descriptions
     nav.ts             header and footer navigation
   lib/
     firebase.ts        client SDK (lazily initialised)
     firebase-admin.ts  admin SDK (lazily initialised)
+    programs.ts        server-side program reader, refreshed every minute
     queries.ts         typed Firestore readers and live subscriptions
     upload.ts          Cloudinary direct upload
     types.ts, utils.ts
@@ -230,7 +233,9 @@ scripts/seed.ts        starter data
 Vercel is the straightforward route:
 
 1. Push the repo to GitHub and import it into Vercel.
-2. Add every variable from `.env.local` under Project Settings → Environment Variables.
+2. The public Firebase web settings come from `.env.production`. Add the private ones from
+   `.env.local` (`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `CLOUDINARY_*`) under Project
+   Settings → Environment Variables; uploads do not work without them.
    `FIREBASE_PRIVATE_KEY` must keep its `\n` escapes.
 3. Deploy. `npm run build` is already verified clean.
 4. Firebase console → Authentication → Settings → Authorized domains → add your production domain.

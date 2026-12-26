@@ -39,6 +39,24 @@ export interface Course {
   updatedAt?: number;
 }
 
+export interface SoftwareTopic {
+  name: string;
+  body: string;
+  topics?: string[];
+}
+
+export interface Program {
+  slug: string;              // also the document id
+  name: string;              // courses link to a program through `category`
+  breadcrumb: string;
+  heading: string;
+  intro: string[];
+  softwareNote: { title: string; body: string[] };
+  software: SoftwareTopic[];
+  order: number;
+  demo?: boolean;
+}
+
 export interface Lesson {
   id: string;
   courseId: string;

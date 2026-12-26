@@ -6,27 +6,23 @@ import { useRouter } from 'next/navigation';
 import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { ArrowLeft, Eye, Plus, Save } from 'lucide-react';
 import { db } from '@/lib/firebase';
-import type { Course, CourseLevel } from '@/lib/types';
-import { fetchCourseById } from '@/lib/queries';
+import type { Course, CourseLevel, Program } from '@/lib/types';
+import { fetchCourseById, watchPrograms } from '@/lib/queries';
 import { useToast } from '@/components/providers/ToastProvider';
 import { Button, Field, Input, PageLoader, Select, Textarea } from '@/components/ui';
 import { FileUpload } from '@/components/ui/FileUpload';
 import { LessonManager } from './LessonManager';
-import { programs } from '@/content/programs';
 import { slugify } from '@/lib/utils';
 
-const CATEGORIES = [
-  ...programs.map((p) => p.name),
-  'Computer Courses',
-  'Foundation / Certificate',
-];
+/** Course groups that are not programs. */
+const OTHER_CATEGORIES = ['Computer Courses', 'Foundation / Certificate'];
 
 const LEVELS: CourseLevel[] = ['Beginner', 'Intermediate', 'Advanced'];
 
 const EMPTY = {
   title: '',
   slug: '',
-  category: CATEGORIES[0],
+  category: '',
   software: '',
   shortDescription: '',
   description: '',
@@ -48,10 +44,13 @@ export function CourseEditor({ courseId }: { courseId: string }) {
   const toast = useToast();
 
   const [form, setForm] = useState(EMPTY);
+  const [programs, setPrograms] = useState<Program[]>([]);
   const [loading, setLoading] = useState(!isNew);
   const [busy, setBusy] = useState(false);
   const [savedId, setSavedId] = useState<string | null>(isNew ? null : courseId);
   const [slugTouched, setSlugTouched] = useState(!isNew);
+
+  useEffect(() => watchPrograms(setPrograms), []);
 
   useEffect(() => {
     if (isNew) return;
@@ -142,6 +141,11 @@ export function CourseEditor({ courseId }: { courseId: string }) {
 
   if (loading) return <PageLoader label="Loading course…" />;
 
+  // Keeps the course's current value selectable while programs load.
+  const categories = Array.from(
+    new Set([...programs.map((p) => p.name), ...OTHER_CATEGORIES, form.category]),
+  ).filter(Boolean);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -199,13 +203,16 @@ export function CourseEditor({ courseId }: { courseId: string }) {
                 />
               </Field>
 
-              <Field label="Category" required>
+              <Field label="Program / Category" required>
                 <Select
                   value={form.category}
                   onChange={(e) => set('category', e.target.value)}
                   required
                 >
-                  {CATEGORIES.map((c) => (
+                  <option value="" disabled>
+                    Choose a program
+                  </option>
+                  {categories.map((c) => (
                     <option key={c}>{c}</option>
                   ))}
                 </Select>
