@@ -19,7 +19,7 @@ export default function VerificationPage() {
       />
 
       <Section>
-        <div className="container max-w-2xl">
+        <div className="container max-w-3xl">
           <VerificationForm />
         </div>
       </Section>

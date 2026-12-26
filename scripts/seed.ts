@@ -281,18 +281,19 @@ async function main() {
   console.log('  ~ payment settings written (upload the QR from /admin/settings)');
 
   // ------------------------------------------------------ sample certificate
-  await db.collection('certificates').doc('CSTS/2024/0001').set(
+  await db.collection('certificates').doc('CSTS-2024-0001').set(
     {
-      registrationNo: 'CSTS/2024/0001',
+      registrationNo: 'CSTS-2024-0001',
       studentName: 'Sample Student',
       courseName: 'AutoCAD 2D + 3D for Civil Engineers',
       grade: 'A',
       issuedOn: Date.now(),
       valid: true,
+      demo: true,
     },
     { merge: true },
   );
-  console.log('  ~ sample certificate CSTS/2024/0001 written');
+  console.log('  ~ sample certificate CSTS-2024-0001 written');
 
   // ------------------------------------------------------------ admin user
   const adminEmail = process.env.SEED_ADMIN_EMAIL;

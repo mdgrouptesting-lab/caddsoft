@@ -1,3 +1,5 @@
+import { programs } from './programs';
+
 export interface NavChild {
   label: string;
   href: string;
@@ -99,13 +101,7 @@ export const footerNav = [
   },
   {
     title: 'Programs',
-    links: [
-      { label: 'Civil CADD', href: '/programs/civil-cadd' },
-      { label: 'Mechanical CADD', href: '/programs/mechanical-cadd' },
-      { label: 'Project Management', href: '/programs/project-management' },
-      { label: 'Electrical CADD', href: '/programs/electrical-cadd' },
-      { label: 'Architecture CADD', href: '/programs/architecture-cadd' },
-    ],
+    links: programs.map((p) => ({ label: p.name, href: `/programs/${p.slug}` })),
   },
   {
     title: 'Students',

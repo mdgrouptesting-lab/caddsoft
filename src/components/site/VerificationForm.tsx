@@ -5,7 +5,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { BadgeCheck, Search, ShieldAlert } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { Button, Field, Input } from '@/components/ui';
-import { formatDate } from '@/lib/utils';
+import { CertificateView } from './CertificateView';
 import type { StudentCertificate } from '@/lib/types';
 
 type Result = { state: 'idle' } | { state: 'found'; data: StudentCertificate } | { state: 'missing' };
@@ -17,7 +17,8 @@ export function VerificationForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const key = regNo.trim().toUpperCase();
+    // "/" separates paths in Firestore, so numbers are stored with dashes.
+    const key = regNo.trim().toUpperCase().replace(/[\s/]+/g, '-');
     if (!key) return;
 
     setBusy(true);
@@ -50,7 +51,7 @@ export function VerificationForm() {
           <Input
             value={regNo}
             onChange={(e) => setRegNo(e.target.value)}
-            placeholder="e.g. CSTS/2024/0142"
+            placeholder="e.g. CSTS-2026-0001"
             className="uppercase"
             required
           />
@@ -62,30 +63,36 @@ export function VerificationForm() {
       </form>
 
       {result.state === 'found' && (
-        <div className="mt-7 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 animate-fade-up dark:border-emerald-900 dark:bg-emerald-950/40">
-          <div className="flex items-center gap-2.5 text-emerald-800 dark:text-emerald-300">
-            <BadgeCheck size={22} />
-            <h3 className="font-display text-lg font-bold">
-              {result.data.valid ? 'Certificate Verified' : 'Certificate Found — Not Valid'}
-            </h3>
-          </div>
-          <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-            {[
-              ['Registration No', result.data.registrationNo || result.data.id],
-              ['Student Name', result.data.studentName],
-              ['Course', result.data.courseName],
-              ['Grade', result.data.grade || '—'],
-              ['Issued On', formatDate(result.data.issuedOn)],
-              ['Status', result.data.valid ? 'Valid' : 'Revoked'],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-[11px] font-bold uppercase tracking-wide text-emerald-700/70 dark:text-emerald-400/70">
-                  {k}
-                </dt>
-                <dd className="mt-0.5 font-medium text-emerald-900 dark:text-emerald-100">{v}</dd>
+        <div className="mt-7 space-y-5 animate-fade-up">
+          {result.data.valid ? (
+            <div
+              role="status"
+              className="flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100"
+            >
+              <BadgeCheck size={26} className="shrink-0 text-emerald-600" />
+              <div>
+                <h3 className="font-display text-lg font-bold">Yes, this certificate is verified</h3>
+                <p className="mt-1 text-[14px] leading-relaxed">
+                  {result.data.registrationNo || result.data.id} was issued to{' '}
+                  <strong>{result.data.studentName}</strong> for {result.data.courseName}.
+                </p>
               </div>
-            ))}
-          </dl>
+            </div>
+          ) : (
+            <div
+              role="status"
+              className="flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900"
+            >
+              <ShieldAlert size={26} className="shrink-0 text-red-600" />
+              <div>
+                <h3 className="font-display text-lg font-bold">This certificate is not valid</h3>
+                <p className="mt-1 text-[14px] leading-relaxed">
+                  We have a record for this number, but the certificate has been withdrawn.
+                </p>
+              </div>
+            </div>
+          )}
+          {result.data.valid && <CertificateView certificate={result.data} />}
         </div>
       )}
 

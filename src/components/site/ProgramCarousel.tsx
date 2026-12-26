@@ -2,7 +2,20 @@
 
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Building2, Compass, Cpu, Layers, Zap } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Box,
+  Building2,
+  Code,
+  Compass,
+  Cpu,
+  Frame,
+  Layers,
+  MapPinned,
+  Wind,
+  Zap,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface CarouselItem {
@@ -17,6 +30,11 @@ const ICONS: Record<string, typeof Building2> = {
   'project-management': Layers,
   'electrical-cadd': Zap,
   'architecture-cadd': Compass,
+  'structural-engineering': Frame,
+  'bim-and-mep': Wind,
+  'gis-and-land-survey': MapPinned,
+  'product-design-and-3d-printing': Box,
+  'it-and-programming': Code,
 };
 
 /** Horizontal program cards with a progress bar and prev / next arrows. */

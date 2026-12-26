@@ -104,7 +104,7 @@ npm run seed
 ```
 
 This creates six published courses, writes the default payment settings, adds a sample certificate
-(`CSTS/2024/0001`) and — if `SEED_ADMIN_EMAIL` is set — promotes that account to admin.
+(`CSTS-2024-0001`) and — if `SEED_ADMIN_EMAIL` is set — promotes that account to admin.
 
 > Register the admin email at `/register` **first**, then run the seed so it has an account to
 > promote. You can also flip the `role` field to `admin` by hand in the Firestore console.
@@ -187,7 +187,10 @@ franchiseApplications/{id}      the full franchise form, plus handled
 
 `certificates` is public-read so the verification page works without a login; write access is
 admin-only. Add certificates from the Firestore console using the registration number as the
-document id.
+document id. Use dashes in the number (`CSTS-2026-0001`), because Firestore ids cannot contain `/`.
+
+`scripts/demo-data.json` lists the demo courses and certificates loaded into the database. Each of
+those records has `demo: true`, so they are easy to find and remove.
 
 ---
 

@@ -17,6 +17,7 @@ import { programs } from '@/content/programs';
 import { site } from '@/content/site';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
 import { ProgramCarousel } from '@/components/site/ProgramCarousel';
+import { LiveClassesBanner } from '@/components/site/LiveClassesBanner';
 import { FeaturedCourses } from '@/components/site/FeaturedCourses';
 import { DraftingGraphic } from '@/components/site/HeroGraphics';
 
@@ -30,7 +31,7 @@ const lead = 'text-[16px] leading-relaxed text-slate-600';
 
 const STATS = [
   { icon: Layers, value: '19+', label: 'Software solutions taught' },
-  { icon: GraduationCap, value: '5', label: 'Specialised CADD programs' },
+  { icon: GraduationCap, value: String(programs.length), label: 'Specialised programs' },
   { icon: BookOpenCheck, value: '100%', label: 'Practical, project-based' },
   { icon: Award, value: 'Intl.', label: 'Recognised certificate' },
 ];
@@ -127,6 +128,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <LiveClassesBanner />
 
       {/* ========================================================= SOFTWARE */}
       <section className="py-14 sm:py-16">

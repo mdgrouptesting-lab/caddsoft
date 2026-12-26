@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Award, BookOpen, Clock, Star, Users } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, Clock, PlayCircle, Star, Users } from 'lucide-react';
 import type { Course } from '@/lib/types';
 import { Badge } from '@/components/ui';
 import { formatINR } from '@/lib/utils';
@@ -57,6 +57,11 @@ export function CourseCard({ course }: { course: Course }) {
           {course.durationWeeks ? (
             <span className="flex items-center gap-1.5">
               <Clock size={13} /> {course.durationWeeks} weeks
+            </span>
+          ) : null}
+          {course.previewVideoUrl ? (
+            <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+              <PlayCircle size={13} /> Free video
             </span>
           ) : null}
           {course.studentsCount ? (

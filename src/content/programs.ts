@@ -582,6 +582,151 @@ export const programs: Program[] = [
       },
     ],
   },
+  {
+    slug: 'structural-engineering',
+    name: 'Structural Engineering',
+    breadcrumb: 'Structural Engineering',
+    heading: 'Structural Engineering Program',
+    intro: [
+      'Structural engineering is about making sure buildings, bridges and towers can safely carry the loads placed on them.',
+      'This program covers modelling, load calculation, analysis and design, using the software found in structural design offices.',
+    ],
+    softwareNote: {
+      title: 'Structural Engineering Software',
+      body: [
+        'You will model real structures in STAAD.Pro and ETABS, compare results and prepare clear design reports.',
+      ],
+    },
+    software: [
+      {
+        name: 'STAAD.Pro',
+        body: 'STAAD.Pro is used to analyse and design steel and concrete structures such as buildings, towers and tanks.',
+        topics: ['Model generation', 'Loads and combinations', 'Concrete design', 'Steel design', 'Foundations'],
+      },
+      {
+        name: 'ETABS',
+        body: 'ETABS is used to model, analyse and design multi-storey buildings.',
+        topics: ['Grids and storeys', 'Lateral loads', 'Frame design', 'Shear walls', 'Reports'],
+      },
+    ],
+  },
+  {
+    slug: 'bim-and-mep',
+    name: 'BIM and MEP',
+    breadcrumb: 'BIM and MEP',
+    heading: 'BIM and MEP Program',
+    intro: [
+      'Building information modelling brings the architecture, structure and services of a building into one shared model.',
+      'This program focuses on the mechanical, electrical and plumbing systems, and on finding clashes before work starts on site.',
+    ],
+    softwareNote: {
+      title: 'BIM and MEP Software',
+      body: [
+        'You will model building services in Revit and coordinate them with the architectural model.',
+      ],
+    },
+    software: [
+      {
+        name: 'Revit MEP',
+        body: 'Revit MEP is used to design HVAC, plumbing and electrical systems inside a building model.',
+        topics: ['HVAC systems', 'Plumbing systems', 'Electrical systems', 'Service drawings'],
+      },
+      {
+        name: 'Navisworks',
+        body: 'Navisworks combines models from different teams so they can be reviewed and checked for clashes.',
+        topics: ['Combining models', 'Clash detection', 'Model review'],
+      },
+    ],
+  },
+  {
+    slug: 'gis-and-land-survey',
+    name: 'GIS and Land Survey',
+    breadcrumb: 'GIS and Land Survey',
+    heading: 'GIS and Land Survey Program',
+    intro: [
+      'Geographic information systems turn survey points and location data into maps that support planning and construction.',
+      'This program takes you from raw survey data to contours, site plans and printed maps.',
+    ],
+    softwareNote: {
+      title: 'GIS and Land Survey Software',
+      body: [
+        'You will use QGIS for mapping and Civil 3D for survey and terrain work.',
+      ],
+    },
+    software: [
+      {
+        name: 'QGIS',
+        body: 'QGIS is a free, open-source application for viewing, editing and analysing location data.',
+        topics: ['Co-ordinate systems', 'Importing survey data', 'Contours', 'Map layouts'],
+      },
+      {
+        name: 'Civil 3D',
+        body: 'Civil 3D is used to build terrain surfaces, alignments and site grading from survey data.',
+        topics: ['Survey points', 'Surfaces', 'Alignments', 'Profiles'],
+      },
+    ],
+  },
+  {
+    slug: 'product-design-and-3d-printing',
+    name: 'Product Design and 3D Printing',
+    breadcrumb: 'Product Design',
+    heading: 'Product Design and 3D Printing Program',
+    intro: [
+      'Product design turns an idea into something people can hold, test and improve.',
+      'This program covers 3D modelling, design for manufacture and preparing parts for 3D printing.',
+    ],
+    softwareNote: {
+      title: 'Product Design and 3D Printing Software',
+      body: [
+        'You will model a product in Fusion 360 and prepare it for printing in a slicer.',
+      ],
+    },
+    software: [
+      {
+        name: 'Fusion 360',
+        body: 'Fusion 360 combines sketching, solid modelling, assemblies and manufacturing tools in one application.',
+        topics: ['Sketches and parameters', 'Solid modelling', 'Joints and assemblies', 'Drawings'],
+      },
+      {
+        name: '3D Printing',
+        body: '3D printing builds a part layer by layer from a digital model.',
+        topics: ['Design rules for printing', 'Materials', 'Supports and orientation', 'Slicing'],
+      },
+    ],
+  },
+  {
+    slug: 'it-and-programming',
+    name: 'IT and Programming',
+    breadcrumb: 'IT and Programming',
+    heading: 'IT and Programming Program',
+    intro: [
+      'Programming skills help engineers automate their work and open the door to careers in software.',
+      'This program covers web designing and programming for beginners, with small projects in every topic.',
+    ],
+    softwareNote: {
+      title: 'IT and Programming Software',
+      body: [
+        'You will write real code from the first week and finish with projects you can show.',
+      ],
+    },
+    software: [
+      {
+        name: 'Web Designing',
+        body: 'Web designing covers the structure, style and behaviour of websites using HTML, CSS and JavaScript.',
+        topics: ['HTML', 'CSS', 'Responsive design', 'JavaScript basics'],
+      },
+      {
+        name: 'JAVA',
+        body: 'Java is a widely used object-oriented programming language for business, web and mobile applications.',
+        topics: ['Java basics', 'Classes and objects', 'Exceptions', 'Collections'],
+      },
+      {
+        name: 'C++',
+        body: 'C++ is a fast, general-purpose language used in engineering software, games and embedded systems.',
+        topics: ['Syntax and data types', 'Functions', 'Classes', 'Pointers'],
+      },
+    ],
+  },
 ];
 
 export const computerCourses = ['Basic Computers', 'JAVA', 'C++', 'Web Designing'];

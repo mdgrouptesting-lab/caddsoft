@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, Cpu } from 'lucide-react';
 import { PageHero } from '@/components/site/PageHero';
+import { ProgramCourses } from '@/components/site/ProgramCourses';
 import { SoftwareTabs } from '@/components/site/SoftwareTabs';
 import { LinkButton, Section } from '@/components/ui';
 import { getProgram, programs } from '@/content/programs';
@@ -32,7 +33,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
       <PageHero
         title={program.heading}
         crumbs={[
-          { label: 'Courses & Programs', href: '/courses' },
+          { label: 'Programs', href: '/programs' },
           { label: program.breadcrumb },
         ]}
       />
@@ -79,6 +80,15 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
               </LinkButton>
             </div>
           </div>
+        </div>
+      </Section>
+
+      <Section className="pt-4">
+        <div className="container">
+          <h2 className="mb-6 font-display text-2xl font-bold text-slate-900 dark:text-white">
+            Courses in this program
+          </h2>
+          <ProgramCourses programName={program.name} />
         </div>
       </Section>
 

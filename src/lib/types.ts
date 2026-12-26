@@ -133,7 +133,9 @@ export interface StudentCertificate {
   registrationNo: string;
   studentName: string;
   courseName: string;
+  programName?: string;
   grade?: string;
   issuedOn: number;
   valid: boolean;
+  demo?: boolean;          // sample record, marked as such on the certificate
 }

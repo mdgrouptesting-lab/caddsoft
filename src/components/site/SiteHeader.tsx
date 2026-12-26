@@ -12,7 +12,7 @@ import { Logo } from './Logo';
 const LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Courses', href: '/courses' },
-  { label: 'Programs', href: '/programs/civil-cadd', match: '/programs' },
+  { label: 'Programs', href: '/programs' },
   { label: 'About Us', href: '/about' },
   { label: 'Our Approach', href: '/training-methodology' },
   { label: 'Verification', href: '/verification' },
@@ -35,8 +35,8 @@ export function SiteHeader() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isActive = (href: string, match?: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(match ?? href);
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   const accountHref = user ? (isAdmin ? '/admin' : '/dashboard') : '/login';
 
@@ -57,7 +57,7 @@ export function SiteHeader() {
               href={l.href}
               className={cn(
                 'rounded-lg px-3 py-2 text-[14px] font-medium transition',
-                isActive(l.href, l.match)
+                isActive(l.href)
                   ? 'bg-brand-50 text-brand-700'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
               )}
@@ -102,7 +102,7 @@ export function SiteHeader() {
                 href={l.href}
                 className={cn(
                   'rounded-xl px-4 py-3 text-[15px] font-medium',
-                  isActive(l.href, l.match) ? 'bg-brand-50 text-brand-700' : 'text-slate-700',
+                  isActive(l.href) ? 'bg-brand-50 text-brand-700' : 'text-slate-700',
                 )}
               >
                 {l.label}

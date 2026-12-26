@@ -17,7 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { Course, Lesson } from '@/lib/types';
-import { fetchCourseBySlug, fetchLessons, isEnrolled } from '@/lib/queries';
+import { fetchCourseBySlug, fetchFreeLessons, fetchLessons, isEnrolled } from '@/lib/queries';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { PageHero } from '@/components/site/PageHero';
 import {
@@ -34,23 +34,33 @@ export function CourseDetail({ slug }: { slug: string }) {
   const [course, setCourse] = useState<Course | null | undefined>(undefined);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [enrolled, setEnrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const c = await fetchCourseBySlug(slug);
-      if (cancelled) return;
-      setCourse(c);
-      if (c) setLessons(await fetchLessons(c.id));
-    })();
+    fetchCourseBySlug(slug)
+      .catch(() => null)
+      .then((c) => {
+        if (!cancelled) setCourse(c);
+      });
     return () => {
       cancelled = true;
     };
   }, [slug]);
 
   useEffect(() => {
-    if (!user || !course) return;
-    isEnrolled(user.uid, course.id).then(setEnrolled);
+    if (!course) return;
+    let cancelled = false;
+    (async () => {
+      const member = user ? await isEnrolled(user.uid, course.id).catch(() => false) : false;
+      const list = await (member ? fetchLessons(course.id) : fetchFreeLessons(course.id));
+      if (cancelled) return;
+      setEnrolled(member);
+      setLessons(list);
+    })().catch((err) => console.warn('Could not load lessons:', err));
+    return () => {
+      cancelled = true;
+    };
   }, [user, course]);
 
   if (course === undefined) return <PageLoader label="Loading course…" />;
@@ -79,6 +89,9 @@ export function CourseDetail({ slug }: { slug: string }) {
       ? Math.round(((course.mrp - course.price) / course.mrp) * 100)
       : 0;
 
+  const activeLesson = lessons.find((l) => l.id === activeId) ?? lessons[0];
+  const videoUrl = activeLesson?.videoUrl || course.previewVideoUrl;
+
   const totalSeconds = lessons.reduce((sum, l) => sum + (l.durationSeconds || 0), 0);
 
   return (
@@ -93,6 +106,26 @@ export function CourseDetail({ slug }: { slug: string }) {
         <div className="container grid items-start gap-10 lg:grid-cols-[1fr_380px]">
           {/* -------------------------------------------------------- Main */}
           <div>
+            {videoUrl && (
+              <div id="lesson-video" className="mb-8 scroll-mt-28">
+                <video
+                  key={videoUrl}
+                  src={videoUrl}
+                  poster={course.thumbnailUrl || undefined}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="aspect-video w-full rounded-2xl bg-black shadow-soft"
+                >
+                  Your browser does not support the video tag.
+                </video>
+                <p className="mt-3 text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                  {activeLesson?.title ?? 'Free lesson'}
+                  {!enrolled && ' (free, no sign-in needed)'}
+                </p>
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center gap-2">
               <Badge>{course.category}</Badge>
               <Badge tone="slate">{course.level}</Badge>
@@ -212,9 +245,24 @@ export function CourseDetail({ slug }: { slug: string }) {
                           <Lock size={15} className="shrink-0 text-slate-400" />
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[14px] font-medium text-slate-800 dark:text-slate-200">
-                            {l.title}
-                          </p>
+                          {open ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActiveId(l.id);
+                                document
+                                  .getElementById('lesson-video')
+                                  ?.scrollIntoView({ behavior: 'smooth' });
+                              }}
+                              className="block max-w-full truncate text-left text-[14px] font-medium text-slate-800 hover:text-brand-700 dark:text-slate-200"
+                            >
+                              {l.title}
+                            </button>
+                          ) : (
+                            <p className="truncate text-[14px] font-medium text-slate-800 dark:text-slate-200">
+                              {l.title}
+                            </p>
+                          )}
                           {l.description && (
                             <p className="truncate text-[12.5px] text-slate-500">{l.description}</p>
                           )}

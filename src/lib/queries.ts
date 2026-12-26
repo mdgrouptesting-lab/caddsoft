@@ -58,11 +58,16 @@ function mapDoc<T>(id: string, data: DocumentData): T {
 
 /* ------------------------------------------------------------------ Courses */
 
+/** Newest first. Sorted here so the published filter needs no composite index. */
+function toCourses(snap: QuerySnapshot<DocumentData>): Course[] {
+  return snap.docs
+    .map((d) => mapDoc<Course>(d.id, d.data()))
+    .sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
+}
+
 export async function fetchPublishedCourses(): Promise<Course[]> {
-  const snap = await getDocs(
-    query(collection(db, 'courses'), where('published', '==', true), orderBy('createdAt', 'desc')),
-  );
-  return snap.docs.map((d) => mapDoc<Course>(d.id, d.data()));
+  const snap = await getDocs(query(collection(db, 'courses'), where('published', '==', true)));
+  return toCourses(snap);
 }
 
 export function watchCourses(
@@ -75,17 +80,22 @@ export function watchCourses(
   }
   const constraints: QueryConstraint[] = [];
   if (opts.publishedOnly) constraints.push(where('published', '==', true));
-  constraints.push(orderBy('createdAt', 'desc'));
 
   return listen(query(collection(db, 'courses'), ...constraints), (snap) => {
-    cb(snap.docs.map((d) => mapDoc<Course>(d.id, d.data())));
+    cb(toCourses(snap));
   });
 }
 
 export async function fetchCourseBySlug(slug: string): Promise<Course | null> {
   if (!isFirebaseConfigured) return null;
+  // The rules only let visitors query published courses, so the filter must say so.
   const snap = await getDocs(
-    query(collection(db, 'courses'), where('slug', '==', slug), fbLimit(1)),
+    query(
+      collection(db, 'courses'),
+      where('slug', '==', slug),
+      where('published', '==', true),
+      fbLimit(1),
+    ),
   );
   const d = snap.docs[0];
   return d ? mapDoc<Course>(d.id, d.data()) : null;
@@ -116,6 +126,17 @@ export async function fetchLessons(courseId: string): Promise<Lesson[]> {
     query(collection(db, 'courses', courseId, 'lessons'), orderBy('order', 'asc')),
   );
   return snap.docs.map((d) => mapDoc<Lesson>(d.id, d.data()));
+}
+
+/** Lessons anyone may watch without signing in. */
+export async function fetchFreeLessons(courseId: string): Promise<Lesson[]> {
+  if (!isFirebaseConfigured) return [];
+  const snap = await getDocs(
+    query(collection(db, 'courses', courseId, 'lessons'), where('isFreePreview', '==', true)),
+  );
+  return snap.docs
+    .map((d) => mapDoc<Lesson>(d.id, d.data()))
+    .sort((a, b) => a.order - b.order);
 }
 
 /* -------------------------------------------------------------- Enrollments */
