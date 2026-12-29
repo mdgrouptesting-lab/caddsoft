@@ -4,8 +4,11 @@ import { ArrowRight, Hand, MonitorPlay, Users, Video } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { LiveJoinForm } from './LiveJoinForm';
 
-/** Link that opens the join form with a course or program already chosen. */
-export function liveHref(page: '/courses' | '/programs', name?: string) {
+/**
+ * Link that opens the join form with a course or program already chosen.
+ * From another page use '/': lists that load late on the other pages would push the form away.
+ */
+export function liveHref(page: '/' | '/programs', name?: string) {
   return `${page}${name ? `?live=${encodeURIComponent(name)}` : ''}#join-live`;
 }
 
@@ -113,7 +116,7 @@ export function LiveStrip({ title, body }: { title: string; body: string }) {
   return (
     <a
       href="#join-live"
-      className="group mb-8 flex flex-col gap-5 rounded-2xl bg-brand-600 p-6 text-white transition hover:bg-brand-700 sm:flex-row sm:items-center sm:px-8"
+      className="group mb-8 flex flex-col gap-5 sm:gap-9 rounded-2xl bg-brand-600 p-6 text-white transition hover:bg-brand-700 sm:flex-row sm:items-center sm:px-8"
     >
       <span aria-hidden className="relative grid h-14 w-14 shrink-0 place-items-center">
         <span className="absolute inset-0 animate-ping rounded-full bg-white/25 [animation-duration:2.2s] motion-reduce:animate-none" />

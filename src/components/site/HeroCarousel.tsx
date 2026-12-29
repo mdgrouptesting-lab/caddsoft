@@ -245,7 +245,7 @@ export function HeroCarousel() {
         </div>
 
         {/* controls */}
-        <div className="mt-10 flex items-center gap-5 lg:mt-12">
+        <div className="mt-10 flex items-center gap-4 sm:gap-5 lg:mt-12">
           <div className="flex gap-2">
             {SLIDES.map((s, i) => (
               <button
@@ -253,7 +253,7 @@ export function HeroCarousel() {
                 onClick={() => go(i)}
                 aria-label={`Show slide ${i + 1}: ${s.kicker}`}
                 aria-current={i === index}
-                className="group relative h-1.5 w-10 overflow-hidden rounded-full bg-slate-200 outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 sm:w-14"
+                className="group relative h-1.5 w-6 overflow-hidden rounded-full bg-slate-200 outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 sm:w-14"
               >
                 <span
                   key={i === index ? `on-${index}` : 'off'}
@@ -268,7 +268,7 @@ export function HeroCarousel() {
               </button>
             ))}
           </div>
-          <span className="font-mono text-[12px] text-slate-500">
+          <span className="whitespace-nowrap font-mono text-[12px] text-slate-500">
             {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
           </span>
           <div className="ml-auto flex gap-2">

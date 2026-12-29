@@ -77,7 +77,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
               ))}
             </ul>
             <div className="space-y-3 border-t border-slate-200 p-5 dark:border-slate-800">
-              <LinkButton href={liveHref('/programs', program.name)} className="w-full">
+              <LinkButton href={liveHref('/', program.name)} className="w-full">
                 <Video size={16} /> Join live class
               </LinkButton>
               <LinkButton
