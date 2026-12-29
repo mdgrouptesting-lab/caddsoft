@@ -67,7 +67,7 @@ export function Header() {
               <Phone size={13} />
               {site.phones.join(' / ')} ({site.phoneHours})
             </a>
-            <Link href="/verification" className="transition hover:text-white">
+            <Link prefetch={false} href="/verification" className="transition hover:text-white">
               Student Verification
             </Link>
           </div>
@@ -91,7 +91,7 @@ export function Header() {
               const hasPanel = item.children || item.columns;
               if (!hasPanel) {
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={item.label}
                     href={item.href!}
                     className={cn(
@@ -141,7 +141,7 @@ export function Header() {
                           <ul className="space-y-1">
                             {item.children.map((c) => (
                               <li key={c.href}>
-                                <Link
+                                <Link prefetch={false}
                                   href={c.href}
                                   className="block rounded-xl px-3 py-2.5 transition hover:bg-brand-50 dark:hover:bg-brand-950/40"
                                 >
@@ -169,7 +169,7 @@ export function Header() {
                                 <ul className="space-y-0.5">
                                   {col.items.map((c) => (
                                     <li key={c.href + c.label}>
-                                      <Link
+                                      <Link prefetch={false}
                                         href={c.href}
                                         className="block rounded-lg px-2 py-1.5 text-[13px] text-slate-600 transition hover:bg-slate-100 hover:text-brand-700 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-brand-300"
                                       >
@@ -225,21 +225,21 @@ export function Header() {
                       <p className="truncate text-xs text-slate-500">{profile?.email}</p>
                     </div>
                     <hr className="my-1" />
-                    <Link
+                    <Link prefetch={false}
                       href="/dashboard"
                       className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                     >
                       <LayoutDashboard size={15} /> My Dashboard
                     </Link>
                     {isAdmin && (
-                      <Link
+                      <Link prefetch={false}
                         href="/admin"
                         className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                       >
                         <ShieldCheck size={15} /> Admin Panel
                       </Link>
                     )}
-                    <Link
+                    <Link prefetch={false}
                       href="/dashboard/profile"
                       className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                     >
@@ -294,7 +294,7 @@ export function Header() {
                 const flat = item.children ?? item.columns?.flatMap((c) => c.items);
                 if (!flat) {
                   return (
-                    <Link
+                    <Link prefetch={false}
                       key={item.label}
                       href={item.href!}
                       className={cn(
@@ -317,7 +317,7 @@ export function Header() {
                     <ul className="mb-1 ml-3 space-y-0.5 border-l pl-3">
                       {flat.map((c) => (
                         <li key={c.href + c.label}>
-                          <Link
+                          <Link prefetch={false}
                             href={c.href}
                             className="block rounded-lg px-3 py-2 text-sm text-slate-600 dark:text-slate-400"
                           >

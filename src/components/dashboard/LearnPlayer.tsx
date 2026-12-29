@@ -64,7 +64,7 @@ export function LearnPlayer({ courseId }: { courseId: string }) {
 
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
         {/* ------------------------------------------------------- Player */}
-        <div>
+        <div className="min-w-0">
           {lessons.length > 0 ? (
             <LessonPlayer videos={videos} poster={course.thumbnailUrl || undefined} />
           ) : (

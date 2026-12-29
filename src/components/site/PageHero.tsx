@@ -23,7 +23,7 @@ export function PageHero({
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-slate-400">
             <li>
-              <Link href="/" className="flex items-center gap-1.5 transition hover:text-white">
+              <Link prefetch={false} href="/" className="flex items-center gap-1.5 transition hover:text-white">
                 <Home size={13} /> Home
               </Link>
             </li>
@@ -31,7 +31,7 @@ export function PageHero({
               <li key={c.label} className="flex items-center gap-1.5">
                 <ChevronRight size={13} className="text-slate-600" />
                 {c.href ? (
-                  <Link href={c.href} className="transition hover:text-white">
+                  <Link prefetch={false} href={c.href} className="transition hover:text-white">
                     {c.label}
                   </Link>
                 ) : (

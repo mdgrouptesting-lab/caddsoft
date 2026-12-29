@@ -38,7 +38,7 @@ export async function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link
+                    <Link prefetch={false}
                       href={l.href}
                       className="link-underline text-[13.5px] transition hover:text-white"
                     >

@@ -13,7 +13,7 @@ export function CourseCard({ course }: { course: Course }) {
       : 0;
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/courses/${course.slug}`}
       className="group surface flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-lift"
     >

@@ -89,7 +89,7 @@ export function CourseDetail({ slug }: { slug: string }) {
       <Section className="pt-12">
         <div className="container grid items-start gap-10 lg:grid-cols-[1fr_380px]">
           {/* -------------------------------------------------------- Main */}
-          <div>
+          <div className="min-w-0">
             {(videos.loading || lessons.length > 0) && (
               <div id="lesson-video" className="mb-8 scroll-mt-28">
                 <LessonPlayer videos={videos} poster={course.thumbnailUrl || undefined} />

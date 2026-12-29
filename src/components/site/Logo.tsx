@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 /** Shield logo with the company name beside it. `light` is for dark backgrounds. */
 export function Logo({ light, large }: { light?: boolean; large?: boolean }) {
   return (
-    <Link href="/" className="group flex shrink-0 items-center gap-3">
+    <Link prefetch={false} href="/" className="group flex shrink-0 items-center gap-3">
       <Image
         src={light ? '/logo-light.png' : '/logo.png'}
         alt=""
