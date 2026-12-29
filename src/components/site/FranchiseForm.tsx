@@ -5,32 +5,7 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { Send } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { useToast } from '@/components/providers/ToastProvider';
-import { Button, Field, Input, Select, Textarea } from '@/components/ui';
-
-const INVESTMENT_RANGES = [
-  'Below ₹2,00,000',
-  '₹2,00,000 - ₹5,00,000',
-  '₹5,00,000 - ₹10,00,000',
-  '₹10,00,000 - ₹20,00,000',
-  'Above ₹20,00,000',
-];
-
-const BUSINESS_CATEGORIES = [
-  'Training Centre',
-  'Education Consultancy',
-  'IT Services',
-  'Engineering Services',
-  'Other',
-];
-
-const REFERRALS = [
-  'Google / Web search',
-  'Social media',
-  'Friend or relative',
-  'Newspaper / Advertisement',
-  'Existing franchisee',
-  'Other',
-];
+import { Button, Field, Input, Textarea } from '@/components/ui';
 
 const EMPTY = {
   name: '',
@@ -77,12 +52,12 @@ export function FranchiseForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="surface p-6 sm:p-9">
+    <form onSubmit={onSubmit} className="rounded-3xl bg-white p-6 text-slate-900 sm:p-9">
       <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
         Apply for Franchise @ Free of Cost
       </h3>
       <p className="mt-1.5 text-sm text-slate-500">
-        No franchise fee. Tell us about yourself and the location you have in mind.
+        Tell us about yourself and the location you have in mind.
       </p>
 
       <fieldset className="mt-8">
@@ -128,12 +103,12 @@ export function FranchiseForm() {
             <Input value={form.field} onChange={set('field')} required placeholder="Industry / sector" />
           </Field>
           <Field label="Category of Business" required className="sm:col-span-2">
-            <Select value={form.businessCategory} onChange={set('businessCategory')} required>
-              <option value="">Select a category</option>
-              {BUSINESS_CATEGORIES.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </Select>
+            <Input
+              value={form.businessCategory}
+              onChange={set('businessCategory')}
+              required
+              placeholder="e.g. Training centre, shop, services"
+            />
           </Field>
         </div>
       </fieldset>
@@ -152,18 +127,17 @@ export function FranchiseForm() {
             />
           </Field>
           <Field label="Investment Range" required>
-            <Select value={form.investmentRange} onChange={set('investmentRange')} required>
-              <option value="">Select a range</option>
-              {INVESTMENT_RANGES.map((r) => (
-                <option key={r}>{r}</option>
-              ))}
-            </Select>
+            <Input
+              value={form.investmentRange}
+              onChange={set('investmentRange')}
+              required
+              placeholder="Amount you plan to invest"
+            />
           </Field>
-          <Field label="Other Info" required className="sm:col-span-2">
+          <Field label="Other Info" className="sm:col-span-2">
             <Textarea
               value={form.otherInfo}
               onChange={set('otherInfo')}
-              required
               className="min-h-20"
               placeholder="Space available, existing setup, team, timeline…"
             />
@@ -173,25 +147,24 @@ export function FranchiseForm() {
             required
             className="sm:col-span-2"
           >
-            <Select value={form.referral} onChange={set('referral')} required>
-              <option value="">Select an option</option>
-              {REFERRALS.map((r) => (
-                <option key={r}>{r}</option>
-              ))}
-            </Select>
+            <Input
+              value={form.referral}
+              onChange={set('referral')}
+              required
+              placeholder="e.g. Friend, internet, newspaper"
+            />
           </Field>
-          <Field label="Any Queries?" required className="sm:col-span-2">
+          <Field label="Any Queries?" className="sm:col-span-2">
             <Textarea
               value={form.queries}
               onChange={set('queries')}
-              required
               placeholder="Anything you would like to ask us"
             />
           </Field>
         </div>
       </fieldset>
 
-      <Button type="submit" loading={busy} size="lg" className="mt-8 w-full sm:w-auto">
+      <Button type="submit" loading={busy} size="lg" className="mt-8 w-full">
         {!busy && <Send size={16} />}
         Submit
       </Button>

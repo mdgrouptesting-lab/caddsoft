@@ -5,15 +5,18 @@ import {
   Award,
   BadgeCheck,
   BookOpenCheck,
+  Compass,
   CreditCard,
   GraduationCap,
+  Handshake,
   Layers,
   MonitorPlay,
   MousePointerClick,
+  Rocket,
   ShieldCheck,
   Users,
 } from 'lucide-react';
-import { site } from '@/content/site';
+import { helpCards, partnerNetworks, site } from '@/content/site';
 import { fetchPrograms } from '@/lib/programs';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
 import { ProgramCarousel } from '@/components/site/ProgramCarousel';
@@ -77,6 +80,8 @@ const STEPS = [
     body: 'Learn at your own pace, track your progress and earn a hologram-verified certificate.',
   },
 ];
+
+const HELP_ICONS = { Compass, Rocket, Handshake } as const;
 
 const WHY = [
   {
@@ -294,6 +299,47 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* =================================================== WHAT WE HELP YOU DO */}
+      <section className="bg-slate-100 py-16 sm:py-24">
+        <div className={wrap}>
+          <h2 className={`${h2} mt-0 text-center`}>What we help you do</h2>
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {helpCards.map((c) => {
+              const Icon = HELP_ICONS[c.icon];
+              return (
+                <article key={c.title} className="flex flex-col rounded-3xl bg-white p-8">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-600 text-white">
+                    <Icon size={26} />
+                  </span>
+                  <h3 className="mt-6 font-display text-[20px] font-bold leading-snug">{c.title}</h3>
+                  <p className="mb-7 mt-3 text-[15px] leading-relaxed text-slate-600">{c.body}</p>
+                  <Link
+                    href={c.cta.href}
+                    className="mt-auto inline-flex h-11 w-fit items-center gap-2 rounded-xl bg-brand-600 px-5 text-[14.5px] font-semibold text-white transition hover:bg-brand-700"
+                  >
+                    {c.cta.label} <ArrowRight size={15} />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================= PARTNER NETWORKS */}
+      <section className="py-16 sm:py-20">
+        <div className={`${wrap} text-center`}>
+          <h2 className={`${h2} mt-0`}>Our partner networks</h2>
+          <ul className="mt-9 flex flex-wrap justify-center gap-6">
+            {partnerNetworks.map((p) => (
+              <li key={p.name} className="overflow-hidden rounded-2xl border border-slate-200">
+                <Image src={p.logo} alt={p.name} width={p.width} height={p.height} className="h-auto w-[300px]" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

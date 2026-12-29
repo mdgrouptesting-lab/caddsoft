@@ -34,21 +34,30 @@ export const helpCards = [
   {
     title: 'Why CADD Software Training Services Private Limited?',
     body: 'We Understood The Future And Wanted To Seize The Opportunity And Provide Leadership And Make An Impact In The Field Of Computer Technology Used In Engineering.',
-    cta: { label: 'MORE ABOUT US', href: '/about' },
+    cta: { label: 'More about us', href: '/about' },
     icon: 'Compass' as const,
   },
   {
-    title: 'PLAN YOUR CAREER',
+    title: 'Plan your career',
     body: 'Build Your Career With Knowledge And A Thoughtful Plan. Our Advisors Are Here To Help You Make Effective Career Decisions And To Gain The Confidence Of Knowing You Are Building A Successful Future.',
-    cta: { label: 'KICKSTART CAREER', href: '/career' },
+    cta: { label: 'Kickstart career', href: '/career' },
     icon: 'Rocket' as const,
   },
   {
-    title: 'CREATING VISION PARTNERS',
+    title: 'Creating vision partners',
     body: 'We Support You In Finding The Best Talent. We Provide The Training Of Our Method Of Training In Full And Support You In Any Barrier Along The Way.',
-    cta: { label: 'PARTNER PROGRAM', href: '/franchise' },
+    cta: { label: 'Partner program', href: '/franchise' },
     icon: 'Handshake' as const,
   },
+];
+
+export const eventPhotos = [
+  { src: '/events/event-2.jpg', alt: 'A student receiving an award at the 2019 State Level Designing Competition' },
+  { src: '/events/event-5.jpg', alt: 'Participants and team at the 2019 State Level Designing Competition' },
+  { src: '/events/event-3.jpg', alt: 'Three winners holding their trophies and certificates' },
+  { src: '/events/event-4.jpg', alt: 'A certificate being handed to a student' },
+  { src: '/events/event-6.jpg', alt: 'Winners standing with their awards at the competition' },
+  { src: '/events/event-1.jpg', alt: 'The CADD Software logo on screen during a stage event' },
 ];
 
 export const foundationBanner = {
@@ -219,7 +228,9 @@ export const franchiseBenefits = [
   },
 ];
 
-export const partnerNetworks = ['MD GROUP'];
+export const partnerNetworks = [
+  { name: 'MD Group of Planning & Construction', logo: '/md-group.jpg', width: 548, height: 328 },
+];
 
 export const softwareSolutions = [
   'AutoCAD',

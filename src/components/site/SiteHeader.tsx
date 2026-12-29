@@ -3,18 +3,32 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ArrowRight, BadgeCheck, LayoutDashboard, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, BadgeCheck, ChevronDown, LayoutDashboard, Mail, Menu, Phone, X } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { site } from '@/content/site';
 import { cn } from '@/lib/utils';
 import { Logo } from './Logo';
 
-const LINKS = [
+interface MenuLink {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+}
+
+const LINKS: MenuLink[] = [
   { label: 'Home', href: '/' },
+  {
+    label: 'About Us',
+    href: '/about',
+    children: [
+      { label: 'About CADD Software', href: '/about' },
+      { label: 'Our Training Methodology', href: '/training-methodology' },
+    ],
+  },
   { label: 'Courses', href: '/courses' },
   { label: 'Programs', href: '/programs' },
-  { label: 'About Us', href: '/about' },
-  { label: 'Our Approach', href: '/training-methodology' },
+  { label: 'Franchise', href: '/franchise' },
+  { label: 'Career', href: '/career' },
   { label: 'Verification', href: '/verification' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -37,6 +51,9 @@ export function SiteHeader() {
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href);
+
+  const isMenuActive = (l: MenuLink) =>
+    isActive(l.href) || Boolean(l.children?.some((c) => isActive(c.href)));
 
   const accountHref = user ? (isAdmin ? '/admin' : '/dashboard') : '/login';
 
@@ -75,20 +92,40 @@ export function SiteHeader() {
         <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8">
           <Logo />
 
-          <nav className="hidden items-center gap-1 xl:flex">
+          <nav className="hidden items-center gap-0.5 xl:flex">
             {LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={cn(
-                  'rounded-lg px-3 py-2 text-[14px] font-medium transition',
-                  isActive(l.href)
-                    ? 'bg-brand-50 text-brand-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+              <div key={l.href} className="group relative">
+                <Link
+                  href={l.href}
+                  className={cn(
+                    'flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[14px] font-medium transition',
+                    isMenuActive(l)
+                      ? 'bg-brand-50 text-brand-700'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                  )}
+                >
+                  {l.label}
+                  {l.children && <ChevronDown size={14} aria-hidden />}
+                </Link>
+                {l.children && (
+                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="w-60 rounded-xl border border-slate-200 bg-white p-1.5 shadow-soft">
+                      {l.children.map((c) => (
+                        <Link
+                          key={c.href}
+                          href={c.href}
+                          className={cn(
+                            'block rounded-lg px-3 py-2.5 text-[14px] font-medium transition hover:bg-brand-50 hover:text-brand-700',
+                            isActive(c.href) ? 'text-brand-700' : 'text-slate-700',
+                          )}
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 )}
-              >
-                {l.label}
-              </Link>
+              </div>
             ))}
           </nav>
 
@@ -121,7 +158,7 @@ export function SiteHeader() {
         {open && (
           <div className="max-h-[calc(100vh-80px)] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-6 pt-3 xl:hidden">
             <nav className="grid gap-1">
-              {LINKS.map((l) => (
+              {LINKS.flatMap((l) => l.children ?? [l]).map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
