@@ -1,4 +1,4 @@
-import { CheckCircle2, PlayCircle, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Mic, MonitorUp, PhoneOff, PlayCircle, ShieldCheck, UserRound, Video } from 'lucide-react';
 
 /* Light blueprint-style illustrations for the home page.
    Pure SVG / markup, no image files, so they stay sharp and light. */
@@ -203,6 +203,61 @@ export function GearGraphic() {
         Ø 240.0
       </text>
     </svg>
+  );
+}
+
+/* ----------------------------------------------------------- Live class */
+
+export function LiveClassGraphic() {
+  return (
+    <div className="absolute inset-6 flex flex-col overflow-hidden rounded-2xl bg-ink-900 text-white shadow-[0_24px_60px_-24px_rgba(30,30,30,.6)] sm:inset-10">
+      <div className="flex items-center gap-2.5 px-4 py-3">
+        <span className="flex items-center gap-1.5 rounded bg-brand-500 px-2 py-0.5 text-[11px] font-bold">
+          <span className="h-1.5 w-1.5 rounded-full bg-white motion-safe:animate-pulse" /> LIVE
+        </span>
+        <span className="truncate text-[12px] font-medium text-slate-300">AutoCAD live class</span>
+      </div>
+      <div className="grid flex-1 grid-cols-[1fr_72px] gap-2.5 px-4 sm:grid-cols-[1fr_92px]">
+        <div className="relative overflow-hidden rounded-xl bg-white">
+          <svg viewBox="0 0 300 200" className="absolute inset-0 h-full w-full" aria-hidden>
+            <g stroke={RED} strokeWidth="1.8" fill="none">
+              <rect x="45" y="35" width="210" height="125" />
+              <line x1="45" y1="100" x2="130" y2="100" />
+              <line x1="160" y1="35" x2="160" y2="120" />
+              <path d="M160 120 A40 40 0 0 1 200 160" />
+              <line x1="200" y1="90" x2="255" y2="90" />
+              <rect x="62" y="50" width="46" height="30" />
+              <circle cx="228" cy="62" r="13" />
+            </g>
+            <g stroke={GREEN} strokeWidth="1.6">
+              <line x1="45" y1="178" x2="255" y2="178" />
+              <line x1="45" y1="172" x2="45" y2="184" />
+              <line x1="255" y1="172" x2="255" y2="184" />
+            </g>
+          </svg>
+          <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md bg-ink-900/85 px-2 py-1 text-[11px] font-medium">
+            <Mic size={11} /> Teacher
+          </span>
+        </div>
+        <div className="grid grid-rows-4 gap-2.5">
+          {['bg-brand-700', 'bg-ink-700', 'bg-accent-700', 'bg-ink-700'].map((tone, i) => (
+            <span key={i} className={`grid place-items-center rounded-lg ${tone}`}>
+              <UserRound size={22} className="text-white/85" />
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="flex justify-center gap-2.5 py-3.5">
+        {[Mic, Video, MonitorUp].map((Icon, i) => (
+          <span key={i} className="grid h-8 w-8 place-items-center rounded-full bg-white/10">
+            <Icon size={14} />
+          </span>
+        ))}
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-500">
+          <PhoneOff size={14} />
+        </span>
+      </div>
+    </div>
   );
 }
 

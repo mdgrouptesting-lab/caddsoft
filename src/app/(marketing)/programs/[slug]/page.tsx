@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowRight, Cpu } from 'lucide-react';
+import { ArrowRight, Cpu, Video } from 'lucide-react';
+import { liveHref } from '@/components/site/LiveClasses';
 import { PageHero } from '@/components/site/PageHero';
 import { ProgramCourses } from '@/components/site/ProgramCourses';
 import { SoftwareTabs } from '@/components/site/SoftwareTabs';
@@ -75,8 +76,15 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ul>
-            <div className="border-t border-slate-200 p-5 dark:border-slate-800">
-              <LinkButton href={`/courses?category=${encodeURIComponent(program.name)}`} className="w-full">
+            <div className="space-y-3 border-t border-slate-200 p-5 dark:border-slate-800">
+              <LinkButton href={liveHref('/programs', program.name)} className="w-full">
+                <Video size={16} /> Join live class
+              </LinkButton>
+              <LinkButton
+                href={`/courses?category=${encodeURIComponent(program.name)}`}
+                variant="outline"
+                className="w-full"
+              >
                 See buyable courses
               </LinkButton>
             </div>

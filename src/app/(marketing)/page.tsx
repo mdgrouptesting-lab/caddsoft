@@ -17,7 +17,7 @@ import { site } from '@/content/site';
 import { fetchPrograms } from '@/lib/programs';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
 import { ProgramCarousel } from '@/components/site/ProgramCarousel';
-import { LiveClassesBanner } from '@/components/site/LiveClassesBanner';
+import { LiveClasses } from '@/components/site/LiveClasses';
 import { FeaturedCourses } from '@/components/site/FeaturedCourses';
 import { DraftingGraphic } from '@/components/site/HeroGraphics';
 
@@ -131,7 +131,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <LiveClassesBanner />
+      <LiveClasses
+        title="Live classes for every course and program"
+        body="Learn AutoCAD, Revit, StaadPro, SolidWorks and more in a live class with our faculty. Pick any course or program we teach and join."
+        programs={programs.map((p) => p.name)}
+      />
 
       {/* ========================================================= SOFTWARE */}
       <section className="py-14 sm:py-16">
@@ -162,8 +166,8 @@ export default async function HomePage() {
               <span className={eyebrow}>Online courses</span>
               <h2 className={h2}>Start learning today</h2>
               <p className={`${lead} mt-4`}>
-                Recorded video courses taught by our faculty. Enroll online and learn at your own
-                pace — every lesson unlocks once your payment is verified.
+                Every course is taught in live classes and as recorded videos. Join live with our
+                faculty, or enroll online and learn at your own pace.
               </p>
             </div>
             <Link

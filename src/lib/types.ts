@@ -122,7 +122,7 @@ export interface Enquiry {
   email: string;
   courseCategory: string;
   message: string;
-  source: 'home' | 'career' | 'contact';
+  source: 'home' | 'career' | 'contact' | 'live-class';
   handled?: boolean;
   createdAt: number;
 }

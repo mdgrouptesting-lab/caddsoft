@@ -15,10 +15,12 @@ import {
   ShieldCheck,
   Star,
   Users,
+  Video,
 } from 'lucide-react';
 import type { Course, Lesson } from '@/lib/types';
 import { fetchCourseBySlug, fetchFreeLessons, fetchLessons, isEnrolled } from '@/lib/queries';
 import { useAuth } from '@/components/providers/AuthProvider';
+import { liveHref } from './LiveClasses';
 import { PageHero } from '@/components/site/PageHero';
 import {
   Badge,
@@ -362,6 +364,16 @@ export function CourseDetail({ slug }: { slug: string }) {
                   ))}
                 </ul>
               </div>
+            </div>
+
+            <div className="mt-4 rounded-2xl bg-ink-900 p-6 text-white">
+              <p className="font-display text-[18px] font-bold">Prefer a live class?</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-slate-300">
+                This course is also taught live by our faculty.
+              </p>
+              <LinkButton href={liveHref('/courses', course.title)} className="mt-4 w-full">
+                <Video size={16} /> Join live class
+              </LinkButton>
             </div>
 
             <div className="surface mt-4 p-5">

@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight, PlayCircle, Search } from 'lucide-react';
+import { ArrowRight, PlayCircle, Search, Video } from 'lucide-react';
 import type { Course } from '@/lib/types';
 import { watchCourses } from '@/lib/queries';
-import { EmptyState, Input } from '@/components/ui';
+import { EmptyState, Input, LinkButton } from '@/components/ui';
+import { LiveTag, liveHref } from './LiveClasses';
 
 export interface ProgramSummary {
   slug: string;
@@ -57,6 +58,7 @@ export function ProgramDirectory({ programs }: { programs: ProgramSummary[] }) {
         <div className="grid gap-5 md:grid-cols-2">
           {rows.map((p) => (
             <article key={p.slug} className="surface flex flex-col p-7">
+              <LiveTag className="mb-3 w-fit">Live classes</LiveTag>
               <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
                 <Link href={`/programs/${p.slug}`} className="hover:text-brand-700">
                   {p.name}
@@ -80,12 +82,17 @@ export function ProgramDirectory({ programs }: { programs: ProgramSummary[] }) {
                   ))}
                 </ul>
               )}
-              <Link
-                href={`/programs/${p.slug}`}
-                className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[13.5px] font-semibold text-brand-600 hover:gap-2.5"
-              >
-                Explore program <ArrowRight size={14} />
-              </Link>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
+                <LinkButton href={liveHref('/programs', p.name)}>
+                  <Video size={16} /> Join live class
+                </LinkButton>
+                <Link
+                  href={`/programs/${p.slug}`}
+                  className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-brand-600 hover:gap-2.5"
+                >
+                  Explore program <ArrowRight size={14} />
+                </Link>
+              </div>
             </article>
           ))}
         </div>

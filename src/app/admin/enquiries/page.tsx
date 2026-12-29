@@ -87,7 +87,7 @@ export default function AdminEnquiriesPage() {
         <EmptyState
           icon={<MessageSquare size={22} />}
           title={filter === 'new' ? 'No new enquiries' : 'No enquiries match'}
-          description="Course enquiries from the home, contact and career pages land here."
+          description="Live class requests and course enquiries land here."
         />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -99,7 +99,7 @@ export default function AdminEnquiriesPage() {
                     {e.name}
                   </h3>
                   <p className="mt-0.5 text-[12px] text-slate-500">
-                    {formatDate(e.createdAt)} · via {e.source} page
+                    {formatDate(e.createdAt)} · {e.source === 'live-class' ? 'live class request' : `via ${e.source} page`}
                   </p>
                 </div>
                 <Badge tone={e.handled ? 'green' : 'amber'}>{e.handled ? 'Handled' : 'New'}</Badge>
@@ -124,12 +124,14 @@ export default function AdminEnquiriesPage() {
                 >
                   <Phone size={14} /> {e.phone}
                 </a>
-                <a
-                  href={`mailto:${e.email}`}
-                  className="inline-flex items-center gap-1.5 truncate text-[13px] font-semibold text-brand-600 hover:underline"
-                >
-                  <Mail size={14} /> {e.email}
-                </a>
+                {e.email && (
+                  <a
+                    href={`mailto:${e.email}`}
+                    className="inline-flex items-center gap-1.5 truncate text-[13px] font-semibold text-brand-600 hover:underline"
+                  >
+                    <Mail size={14} /> {e.email}
+                  </a>
+                )}
                 <Button
                   variant={e.handled ? 'ghost' : 'outline'}
                   size="sm"

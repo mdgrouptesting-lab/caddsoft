@@ -17,6 +17,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { LiveTag } from './LiveClasses';
 
 export interface CarouselItem {
   slug: string;
@@ -81,6 +82,7 @@ export function ProgramCarousel({ items }: { items: CarouselItem[] }) {
                   on ? 'bg-white/10 opacity-100' : 'opacity-0',
                 )}
               />
+              <LiveTag className={cn('absolute right-5 top-5', on && 'bg-ink-900')}>Live classes</LiveTag>
               <span
                 className={cn(
                   'grid h-12 w-12 place-items-center rounded-2xl transition-colors',

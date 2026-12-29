@@ -4,6 +4,7 @@ import { ArrowRight, Award, BookOpen, Clock, PlayCircle, Star, Users } from 'luc
 import type { Course } from '@/lib/types';
 import { Badge } from '@/components/ui';
 import { formatINR } from '@/lib/utils';
+import { LiveTag } from './LiveClasses';
 
 export function CourseCard({ course }: { course: Course }) {
   const discount =
@@ -30,6 +31,7 @@ export function CourseCard({ course }: { course: Course }) {
             <BookOpen size={40} className="text-white/30" />
           </div>
         )}
+        <LiveTag className="absolute left-3 top-3">Live class available</LiveTag>
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-ink-950/80 to-transparent p-3">
           <Badge tone="slate" className="border-white/20 bg-white/15 text-white backdrop-blur">
             {course.category}

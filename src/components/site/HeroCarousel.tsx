@@ -13,6 +13,8 @@ import {
   MonitorPlay,
   Ruler,
   ShieldCheck,
+  Users,
+  Video,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -21,6 +23,7 @@ import {
   ClassroomGraphic,
   FloatChip,
   GearGraphic,
+  LiveClassGraphic,
 } from './HeroGraphics';
 
 interface Slide {
@@ -34,6 +37,25 @@ interface Slide {
 }
 
 const SLIDES: Slide[] = [
+  {
+    kicker: 'Live classes',
+    title: ['Join live classes for ', 'every course', ' and program'],
+    body: 'Learn AutoCAD, Revit, SolidWorks and more live with our faculty. Ask your doubts in class and practise as you learn.',
+    primary: { label: 'Join Live Classes', href: '#join-live' },
+    secondary: { label: 'See All Courses', href: '/courses' },
+    tags: ['Live with faculty', 'Every course', 'Every program'],
+    art: (
+      <>
+        <LiveClassGraphic />
+        <FloatChip className="-bottom-1 left-3 sm:bottom-3 sm:left-4">
+          <Users size={14} className="text-accent-600" /> Learn with your class
+        </FloatChip>
+        <FloatChip className="right-3 top-2 sm:right-4 sm:top-4">
+          <Video size={14} className="text-brand-600" /> Taught live
+        </FloatChip>
+      </>
+    ),
+  },
   {
     kicker: 'Civil · Architecture CADD',
     title: ['Design buildings the way ', 'the industry', ' does'],
