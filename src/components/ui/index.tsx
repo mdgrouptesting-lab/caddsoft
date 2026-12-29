@@ -26,7 +26,9 @@ const VARIANTS: Record<Variant, string> = {
     'border border-slate-300 bg-white/70 text-slate-800 hover:border-brand-400 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:text-white',
   ghost:
     'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70',
-  danger: 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600',
+  // Outlined, so it is never mistaken for the red primary button.
+  danger:
+    'border border-rose-600 bg-white text-rose-700 hover:bg-rose-600 hover:text-white focus-visible:outline-rose-600 dark:bg-transparent dark:text-rose-300',
   success: 'bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:outline-emerald-600',
 };
 

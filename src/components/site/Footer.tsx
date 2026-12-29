@@ -19,11 +19,11 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="border-t border-slate-800 bg-ink-950 text-slate-400">
+    <footer className="border-t-4 border-brand-600 bg-ink-900 text-slate-400">
       <div className="container py-16">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <Logo light />
+            <Logo light large />
             <h3 className="mt-6 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-400">
               Who We Are
             </h3>
@@ -98,7 +98,9 @@ export async function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>{site.registrations}</p>
+          <p className="sm:text-right">
+            {site.registrations} {site.certification}.
+          </p>
         </div>
       </div>
     </footer>

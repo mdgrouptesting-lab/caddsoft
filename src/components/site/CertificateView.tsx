@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { LOGO_DATA_URL } from '@/content/logo-data';
 import type { StudentCertificate } from '@/lib/types';
 
 const WIDTH = 842; // A4 landscape, in points
@@ -93,26 +94,28 @@ export function CertificateView({ certificate }: { certificate: StudentCertifica
         >
           <defs>
             <linearGradient id="cert-seal" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#8ecaff" />
-              <stop offset="0.5" stopColor="#fce588" />
-              <stop offset="1" stopColor="#338bff" />
+              <stop offset="0" stopColor="#ffa0a4" />
+              <stop offset="0.5" stopColor="#ffffff" />
+              <stop offset="1" stopColor="#ed1b24" />
             </linearGradient>
           </defs>
           <rect width={WIDTH} height={HEIGHT} fill="#ffffff" />
-          <rect x="18" y="18" width="806" height="559" fill="none" stroke="#1846b6" strokeWidth="6" />
-          <rect x="30" y="30" width="782" height="535" fill="none" stroke="#f0b429" strokeWidth="1.5" />
+          <rect x="18" y="18" width="806" height="559" fill="none" stroke="#b0151b" strokeWidth="6" />
+          <rect x="30" y="30" width="782" height="535" fill="none" stroke="#1e1e1e" strokeWidth="1.5" />
+
+          <image href={LOGO_DATA_URL} x="52" y="48" width="99" height="100" />
 
           <g textAnchor="middle">
-            <text x="421" y="88" fontFamily={SANS} fontSize="26" fontWeight="700" fill="#142757">
+            <text x="421" y="88" fontFamily={SANS} fontSize="26" fontWeight="700" fill="#1e1e1e">
               CADD SOFTWARE
             </text>
-            <text x="421" y="108" fontFamily={SANS} fontSize="11" fill="#525d78">
+            <text x="421" y="108" fontFamily={SANS} fontSize="11" fill="#5c5c5c">
               Training Services Private Limited
             </text>
-            <text x="421" y="170" fontFamily={SERIF} fontSize="38" fontWeight="700" fill="#1846b6">
+            <text x="421" y="170" fontFamily={SERIF} fontSize="38" fontWeight="700" fill="#b0151b">
               International Certificate
             </text>
-            <text x="421" y="214" fontFamily={SERIF} fontSize="15" fill="#434c62">
+            <text x="421" y="214" fontFamily={SERIF} fontSize="15" fill="#484848">
               This is to certify that
             </text>
             <text
@@ -121,12 +124,12 @@ export function CertificateView({ certificate }: { certificate: StudentCertifica
               fontFamily={SERIF}
               fontSize={fit(certificate.studentName, 40, 620)}
               fontWeight="700"
-              fill="#0b1220"
+              fill="#141414"
             >
               {certificate.studentName}
             </text>
-            <line x1="211" y1="280" x2="631" y2="280" stroke="#f0b429" strokeWidth="1.5" />
-            <text x="421" y="314" fontFamily={SERIF} fontSize="15" fill="#434c62">
+            <line x1="211" y1="280" x2="631" y2="280" stroke="#1e1e1e" strokeWidth="1.5" />
+            <text x="421" y="314" fontFamily={SERIF} fontSize="15" fill="#484848">
               has successfully completed the course
             </text>
             <text
@@ -135,12 +138,12 @@ export function CertificateView({ certificate }: { certificate: StudentCertifica
               fontFamily={SERIF}
               fontSize={fit(certificate.courseName, 25, 680)}
               fontWeight="700"
-              fill="#142757"
+              fill="#1e1e1e"
             >
               {certificate.courseName}
             </text>
             {certificate.programName && (
-              <text x="421" y="378" fontFamily={SANS} fontSize="13" fill="#525d78">
+              <text x="421" y="378" fontFamily={SANS} fontSize="13" fill="#5c5c5c">
                 {`Program: ${certificate.programName}`}
               </text>
             )}
@@ -148,7 +151,7 @@ export function CertificateView({ certificate }: { certificate: StudentCertifica
 
           {details.map(([label, value], i) => (
             <g key={label}>
-              <text x={80 + i * 175} y="470" fontFamily={SANS} fontSize="11" fill="#667391">
+              <text x={80 + i * 175} y="470" fontFamily={SANS} fontSize="11" fill="#6f6f6f">
                 {label}
               </text>
               <text
@@ -157,29 +160,29 @@ export function CertificateView({ certificate }: { certificate: StudentCertifica
                 fontFamily={SANS}
                 fontSize="15"
                 fontWeight="700"
-                fill="#0b1220"
+                fill="#141414"
               >
                 {value}
               </text>
             </g>
           ))}
 
-          <circle cx="708" cy="470" r="52" fill="url(#cert-seal)" stroke="#1846b6" strokeWidth="2" />
+          <circle cx="708" cy="470" r="52" fill="url(#cert-seal)" stroke="#b0151b" strokeWidth="2" />
           <circle cx="708" cy="470" r="43" fill="none" stroke="#ffffff" strokeWidth="1.5" />
           <path
             d="M688 470 l14 14 l27 -29"
             fill="none"
-            stroke="#142757"
+            stroke="#1e1e1e"
             strokeWidth="7"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="708" y="541" textAnchor="middle" fontFamily={SANS} fontSize="10" fill="#525d78">
+          <text x="708" y="541" textAnchor="middle" fontFamily={SANS} fontSize="10" fill="#5c5c5c">
             {certificate.valid ? 'Verified online' : 'Not valid'}
           </text>
 
           {certificate.demo && (
-            <text x="80" y="541" fontFamily={SANS} fontSize="10" fill="#b44d12">
+            <text x="80" y="541" fontFamily={SANS} fontSize="10" fill="#b0151b">
               Sample certificate for demonstration only
             </text>
           )}

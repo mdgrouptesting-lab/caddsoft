@@ -38,7 +38,7 @@ export default function FranchisePage() {
                   className="group surface relative overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
                 >
                   <span className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent-500/10 transition-transform duration-500 group-hover:scale-150" />
-                  <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-accent-400 to-accent-600 text-ink-900 shadow-lift">
+                  <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-accent-600 to-accent-700 text-white shadow-lift">
                     <Icon size={22} />
                   </span>
                   <h3 className="relative mt-5 font-display text-base font-bold text-slate-900 dark:text-white">

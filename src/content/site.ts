@@ -14,6 +14,7 @@ export const site = {
     state: 'Tripura',
     pin: '799007',
   },
+  certification: 'ISO 9001:2015 Certified Company',
   registrations:
     'Registered By : Govt. of India (Ministry of Corporate Affairs) MSME, ASCB, IRQAO.',
   whoWeAre:

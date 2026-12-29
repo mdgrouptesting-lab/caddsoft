@@ -71,7 +71,7 @@ export function ProgramCarousel({ items }: { items: CarouselItem[] }) {
               className={cn(
                 'group relative flex h-[320px] w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl p-7 transition-all duration-300',
                 on
-                  ? 'bg-gradient-to-br from-brand-600 to-brand-900 text-white shadow-lift'
+                  ? 'bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lift'
                   : 'border border-slate-200 bg-white text-slate-900 hover:border-brand-200',
               )}
             >
@@ -84,7 +84,7 @@ export function ProgramCarousel({ items }: { items: CarouselItem[] }) {
               <span
                 className={cn(
                   'grid h-12 w-12 place-items-center rounded-2xl transition-colors',
-                  on ? 'bg-white/15 text-accent-300' : 'bg-brand-50 text-brand-600',
+                  on ? 'bg-white/15 text-white' : 'bg-brand-50 text-brand-600',
                 )}
               >
                 <Icon size={22} />
@@ -101,7 +101,7 @@ export function ProgramCarousel({ items }: { items: CarouselItem[] }) {
               <span
                 className={cn(
                   'mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold transition-all group-hover:gap-2.5',
-                  on ? 'text-accent-300' : 'text-brand-600',
+                  on ? 'text-white' : 'text-brand-600',
                 )}
               >
                 Explore program <ArrowRight size={14} />

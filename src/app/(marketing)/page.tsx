@@ -118,7 +118,7 @@ export default async function HomePage() {
                   <s.icon size={20} />
                 </span>
                 <div>
-                  <p className="font-display text-[26px] font-bold leading-none tracking-tight sm:text-[30px]">
+                  <p className="font-display text-[26px] font-bold lining-nums leading-none tracking-tight sm:text-[30px]">
                     {s.value}
                   </p>
                   <p className="mt-1.5 text-[12.5px] leading-snug text-slate-500 sm:text-[13.5px]">
@@ -146,7 +146,7 @@ export default async function HomePage() {
                 aria-hidden={i >= SOFTWARE.length}
                 className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[14.5px] font-semibold text-slate-700"
               >
-                <span className="h-2 w-2 rounded-full bg-gradient-to-br from-brand-500 to-accent-400" />
+                <span className="h-2 w-2 rounded-full bg-gradient-to-br from-brand-500 to-brand-700" />
                 {s}
               </li>
             ))}
@@ -189,7 +189,7 @@ export default async function HomePage() {
           <div className="relative mt-14">
             <div
               aria-hidden
-              className="absolute left-[12%] right-[12%] top-[60px] hidden h-px bg-gradient-to-r from-brand-200 via-brand-400 to-accent-400 lg:block"
+              className="absolute left-[12%] right-[12%] top-[60px] hidden h-px bg-gradient-to-r from-brand-200 via-brand-400 to-brand-200 lg:block"
             />
           <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
@@ -199,7 +199,7 @@ export default async function HomePage() {
               >
                 <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lift">
                   <s.icon size={26} />
-                  <span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-accent-400 text-[12px] font-bold text-ink-900">
+                  <span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-ink-900 text-[12px] font-bold text-white">
                     {i + 1}
                   </span>
                 </span>
@@ -237,7 +237,7 @@ export default async function HomePage() {
       <section className="py-16 sm:py-24">
         <div className={`${wrap} grid items-center gap-14 lg:grid-cols-2`}>
           <div className="relative">
-            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-100 via-white to-accent-100" />
+            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-100 via-white to-slate-200" />
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-soft">
               <Image
                 src="/cadd1.jpg"
@@ -246,7 +246,7 @@ export default async function HomePage() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-900/25 to-transparent" />
             </div>
             <div className="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft sm:left-8">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
@@ -296,10 +296,10 @@ export default async function HomePage() {
       {/* ============================================================= CTA */}
       <section className="pb-20 sm:pb-24">
         <div className={wrap}>
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-accent-50 px-7 py-14 sm:px-14 sm:py-16">
+          <div className="relative isolate overflow-hidden rounded-[2rem] border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-slate-100 px-7 py-14 sm:px-14 sm:py-16">
             <div className="absolute inset-0 -z-10 bg-grid-light [background-size:40px_40px]" />
             <div className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-brand-200/60 blur-[100px]" />
-            <div className="absolute -bottom-24 left-10 -z-10 h-72 w-72 rounded-full bg-accent-200/50 blur-[100px]" />
+            <div className="absolute -bottom-24 left-10 -z-10 h-72 w-72 rounded-full bg-slate-200/70 blur-[100px]" />
             <div className="grid items-center gap-10 lg:grid-cols-[1fr_300px]">
               <div>
                 <h2 className="text-balance font-display text-[28px] font-bold leading-tight text-slate-900 sm:text-[38px]">

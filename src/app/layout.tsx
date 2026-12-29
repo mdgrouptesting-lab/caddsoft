@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Sora } from 'next/font/google';
+import { Anton, Inter, Raleway } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/components/providers/AuthProvider';
 import { ToastProvider } from '@/components/providers/ToastProvider';
@@ -11,10 +11,18 @@ const inter = Inter({
   display: 'swap',
 });
 
-const sora = Sora({
+const raleway = Raleway({
   subsets: ['latin'],
   weight: ['500', '600', '700', '800'],
   variable: '--font-display',
+  display: 'swap',
+});
+
+/** Heavy condensed face for the company name, as on the sign board. */
+const anton = Anton({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-wordmark',
   display: 'swap',
 });
 
@@ -49,14 +57,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#060a14' },
+    { media: '(prefers-color-scheme: light)', color: '#b0151b' },
+    { media: '(prefers-color-scheme: dark)', color: '#141414' },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${raleway.variable} ${anton.variable}`} suppressHydrationWarning>
       <body className="min-h-screen">
         <AuthProvider>
           <ToastProvider>{children}</ToastProvider>

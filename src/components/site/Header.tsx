@@ -279,7 +279,7 @@ export function Header() {
           />
           <div className="absolute right-0 top-0 flex h-full w-[min(88vw,22rem)] flex-col bg-white shadow-2xl dark:bg-ink-950 animate-fade-in">
             <div className="flex items-center justify-between border-b px-5 py-4">
-              <Logo compact />
+              <Logo />
               <button
                 onClick={() => setMobileOpen(false)}
                 className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"

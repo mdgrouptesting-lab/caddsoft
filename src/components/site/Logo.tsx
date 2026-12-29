@@ -1,28 +1,38 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
-export function Logo({ compact, light }: { compact?: boolean; light?: boolean }) {
+/** Shield logo with the company name beside it. `light` is for dark backgrounds. */
+export function Logo({ light, large }: { light?: boolean; large?: boolean }) {
   return (
-    <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-      <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 shadow-lift transition group-hover:scale-105">
-        <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none" aria-hidden>
-          <path d="M6 23V9l10 6.2L26 9v14" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="16" cy="15.2" r="1.9" fill="#F7C948" />
-        </svg>
-      </span>
-      <span className={cn('leading-tight', compact && 'hidden sm:block')}>
+    <Link href="/" className="group flex shrink-0 items-center gap-3">
+      <Image
+        src={light ? '/logo-light.png' : '/logo.png'}
+        alt=""
+        width={475}
+        height={480}
+        sizes="96px"
+        priority={!light}
+        className={cn(
+          'w-auto transition group-hover:scale-105',
+          large ? 'h-24' : 'h-12 sm:h-[60px]',
+        )}
+      />
+      <span className="leading-none">
         <span
           className={cn(
-            'block font-display text-[15px] font-extrabold tracking-tight',
-            light ? 'text-white' : 'text-slate-900 dark:text-white',
+            'block font-wordmark uppercase tracking-[0.01em]',
+            large ? 'text-[30px]' : 'text-[21px] sm:text-[25px]',
+            light ? 'text-white' : 'text-brand-500',
           )}
         >
-          CADD <span className="text-brand-600 dark:text-brand-400">SOFTWARE</span>
+          CADD Software
         </span>
         <span
           className={cn(
-            'block text-[9.5px] font-semibold uppercase tracking-[0.16em]',
-            light ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400',
+            'mt-1.5 block font-bold uppercase',
+            large ? 'text-[11.5px] tracking-[0.05em]' : 'text-[8.5px] tracking-[0.04em] sm:text-[10px]',
+            light ? 'text-slate-300' : 'text-ink-900 dark:text-white',
           )}
         >
           Training Services Pvt. Ltd.

@@ -40,7 +40,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
           <h2 className="mt-7 max-w-md text-balance font-display text-4xl font-extrabold leading-tight text-white">
             Unleash The Power of{' '}
-            <span className="bg-gradient-to-r from-brand-400 to-accent-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-400 to-brand-500 bg-clip-text text-transparent">
               Engineering
             </span>
           </h2>

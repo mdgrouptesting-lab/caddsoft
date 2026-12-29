@@ -134,7 +134,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Highlights"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white text-slate-900"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-white text-slate-900"
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') go(index + 1);
         if (e.key === 'ArrowLeft') go(index - 1);
@@ -149,8 +149,8 @@ export function HeroCarousel() {
     >
       {/* blueprint backdrop */}
       <div className="absolute inset-0 -z-10 bg-grid-light [background-size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
-      <div className="absolute -left-40 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-brand-200/60 blur-[120px]" />
-      <div className="absolute -bottom-48 right-0 -z-10 h-[460px] w-[460px] rounded-full bg-accent-200/50 blur-[120px]" />
+      <div className="absolute -left-40 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-brand-200/45 blur-[120px]" />
+      <div className="absolute -bottom-48 right-0 -z-10 h-[460px] w-[460px] rounded-full bg-slate-200/80 blur-[120px]" />
 
       <div className="mx-auto w-full max-w-[1280px] px-5 pb-24 pt-12 sm:px-8 sm:pt-16 lg:pb-28 lg:pt-20">
         {/* every slide sits in the same grid cell, so the section keeps the tallest slide's height */}
@@ -179,7 +179,7 @@ export function HeroCarousel() {
                   </span>
                   <Heading className="mt-6 text-balance font-display text-[38px] font-bold leading-[1.08] tracking-[-0.02em] sm:text-[52px] lg:text-[60px]">
                     {s.title[0]}
-                    <span className="bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-brand-700 to-brand-500 bg-clip-text text-transparent">
                       {s.title[1]}
                     </span>
                     {s.title[2]}
@@ -213,7 +213,7 @@ export function HeroCarousel() {
                   </ul>
                 </div>
 
-                <div className="relative mx-auto aspect-[6/5] w-full max-w-[560px] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_40px_90px_-40px_rgba(21,84,225,.45)]">
+                <div className="relative mx-auto aspect-[6/5] w-full max-w-[560px] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_40px_90px_-40px_rgba(30,30,30,.4)]">
                   <div className="absolute inset-0 bg-grid-light [background-size:24px_24px]" />
                   {s.art}
                 </div>

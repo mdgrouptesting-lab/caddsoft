@@ -16,7 +16,7 @@ export function CourseCard({ course }: { course: Course }) {
       href={`/courses/${course.slug}`}
       className="group surface flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-lift"
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-brand-600 to-brand-900">
+      <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-brand-700 to-ink-900">
         {course.thumbnailUrl ? (
           <Image
             src={course.thumbnailUrl}
@@ -35,7 +35,7 @@ export function CourseCard({ course }: { course: Course }) {
             {course.category}
           </Badge>
           {discount > 0 && (
-            <span className="rounded-full bg-accent-500 px-2.5 py-0.5 text-[11px] font-bold text-ink-900">
+            <span className="rounded-full bg-accent-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
               {discount}% OFF
             </span>
           )}

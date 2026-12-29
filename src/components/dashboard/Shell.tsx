@@ -76,7 +76,7 @@ export function DashboardShell({
 
   const sidebar = (
     <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
+      <div className="flex h-20 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
         <Logo />
         <button
           onClick={() => setOpen(false)}

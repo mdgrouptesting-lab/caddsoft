@@ -284,7 +284,7 @@ export function CourseDetail({ slug }: { slug: string }) {
           {/* ------------------------------------------------------ Sidebar */}
           <aside className="lg:sticky lg:top-28">
             <div className="surface overflow-hidden">
-              <div className="relative aspect-[16/9] bg-gradient-to-br from-brand-600 to-brand-900">
+              <div className="relative aspect-[16/9] bg-gradient-to-br from-brand-700 to-ink-900">
                 {course.thumbnailUrl ? (
                   <Image
                     src={course.thumbnailUrl}
@@ -310,7 +310,7 @@ export function CourseDetail({ slug }: { slug: string }) {
                       <span className="pb-1 text-[15px] text-slate-400 line-through">
                         {formatINR(course.mrp!)}
                       </span>
-                      <span className="mb-1 rounded-full bg-accent-500 px-2 py-0.5 text-[11px] font-bold text-ink-900">
+                      <span className="mb-1 rounded-full bg-accent-700 px-2 py-0.5 text-[11px] font-bold text-white">
                         {discount}% OFF
                       </span>
                     </>

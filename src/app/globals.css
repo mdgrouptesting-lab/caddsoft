@@ -5,18 +5,18 @@
 @layer base {
   :root {
     --bg: 255 255 255;
-    --fg: 11 18 32;
-    --muted: 102 115 145;
+    --fg: 30 30 30;
+    --muted: 111 111 111;
     --card: 255 255 255;
-    --border: 226 232 240;
+    --border: 229 229 229;
   }
 
   .dark {
-    --bg: 6 10 20;
-    --fg: 237 241 248;
-    --muted: 148 163 184;
-    --card: 12 18 32;
-    --border: 30 41 59;
+    --bg: 20 20 20;
+    --fg: 244 244 244;
+    --muted: 163 163 163;
+    --card: 30 30 30;
+    --border: 42 42 42;
   }
 
   * {
@@ -40,6 +40,8 @@
 
   h1, h2, h3, h4 {
     @apply font-display tracking-tight;
+    /* Raleway draws old-style figures unless asked not to. */
+    font-variant-numeric: lining-nums;
   }
 }
 
@@ -78,7 +80,7 @@
     text-wrap: balance;
   }
   .gradient-text {
-    @apply bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand-700 to-brand-500 bg-clip-text text-transparent;
   }
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
