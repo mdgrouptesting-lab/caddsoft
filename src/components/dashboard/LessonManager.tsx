@@ -1,14 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  doc,
-  serverTimestamp,
-  updateDoc,
-} from 'firebase/firestore';
+import { collection, doc, serverTimestamp, writeBatch, type WriteBatch } from 'firebase/firestore';
 import {
   ArrowDown,
   ArrowUp,
@@ -20,7 +13,7 @@ import {
 } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import type { Lesson } from '@/lib/types';
-import { watchLessons } from '@/lib/queries';
+import { fetchLessonVideo, watchLessons } from '@/lib/queries';
 import { useToast } from '@/components/providers/ToastProvider';
 import { Badge, Button, Field, Input, Textarea } from '@/components/ui';
 import { FileUpload } from '@/components/ui/FileUpload';
@@ -56,14 +49,37 @@ export function LessonManager({ courseId }: { courseId: string }) {
     setShowForm(true);
   }
 
-  function startEdit(lesson: Lesson) {
+  /**
+   * Numbers the lessons and tells each video which one must be finished before
+   * it. The daily unlock in firestore.rules depends on this, so every change to
+   * the list goes through here.
+   */
+  function relink(batch: WriteBatch, ids: string[]) {
+    ids.forEach((id, i) => {
+      batch.set(doc(db, 'courses', courseId, 'lessons', id), { order: i + 1 }, { merge: true });
+      batch.set(
+        doc(db, 'courses', courseId, 'videos', id),
+        { after: ids[i - 1] ?? '' },
+        { merge: true },
+      );
+    });
+  }
+
+  async function startEdit(lesson: Lesson) {
+    let video;
+    try {
+      video = await fetchLessonVideo(courseId, lesson.id);
+    } catch {
+      toast('Could not open this lesson. Please try again.', 'error');
+      return;
+    }
     setForm({
       title: lesson.title,
       description: lesson.description || '',
-      videoUrl: lesson.videoUrl,
-      videoPublicId: lesson.videoPublicId || '',
+      videoUrl: video?.url || '',
+      videoPublicId: video?.publicId || '',
       durationSeconds: lesson.durationSeconds || 0,
-      resourceUrl: lesson.resourceUrl || '',
+      resourceUrl: video?.resourceUrl || '',
       isFreePreview: lesson.isFreePreview || false,
     });
     setEditingId(lesson.id);
@@ -84,32 +100,36 @@ export function LessonManager({ courseId }: { courseId: string }) {
 
     setBusy(true);
     try {
-      if (editingId) {
-        await updateDoc(doc(db, 'courses', courseId, 'lessons', editingId), {
-          title: form.title.trim(),
-          description: form.description.trim(),
-          videoUrl: form.videoUrl,
-          videoPublicId: form.videoPublicId,
-          durationSeconds: form.durationSeconds,
-          resourceUrl: form.resourceUrl.trim(),
-          isFreePreview: form.isFreePreview,
-        });
-        toast('Lesson updated.', 'success');
-      } else {
-        await addDoc(collection(db, 'courses', courseId, 'lessons'), {
+      const ref = editingId
+        ? doc(db, 'courses', courseId, 'lessons', editingId)
+        : doc(collection(db, 'courses', courseId, 'lessons'));
+      const batch = writeBatch(db);
+      batch.set(
+        ref,
+        {
           courseId,
           title: form.title.trim(),
           description: form.description.trim(),
-          videoUrl: form.videoUrl,
-          videoPublicId: form.videoPublicId,
           durationSeconds: form.durationSeconds,
-          resourceUrl: form.resourceUrl.trim(),
           isFreePreview: form.isFreePreview,
-          order: lessons.length,
-          createdAt: serverTimestamp(),
-        });
-        toast('Lesson added.', 'success');
-      }
+          ...(editingId ? {} : { createdAt: serverTimestamp() }),
+        },
+        { merge: true },
+      );
+      batch.set(
+        doc(db, 'courses', courseId, 'videos', ref.id),
+        {
+          url: form.videoUrl,
+          publicId: form.videoPublicId,
+          resourceUrl: form.resourceUrl.trim(),
+          free: form.isFreePreview,
+        },
+        { merge: true },
+      );
+      const ids = lessons.map((l) => l.id);
+      relink(batch, editingId ? ids : [...ids, ref.id]);
+      await batch.commit();
+      toast(editingId ? 'Lesson updated.' : 'Lesson added.', 'success');
       setShowForm(false);
       setForm(EMPTY);
       setEditingId(null);
@@ -123,7 +143,11 @@ export function LessonManager({ courseId }: { courseId: string }) {
   async function removeLesson(lesson: Lesson) {
     if (!window.confirm(`Delete lesson "${lesson.title}"? This cannot be undone.`)) return;
     try {
-      await deleteDoc(doc(db, 'courses', courseId, 'lessons', lesson.id));
+      const batch = writeBatch(db);
+      batch.delete(doc(db, 'courses', courseId, 'lessons', lesson.id));
+      batch.delete(doc(db, 'courses', courseId, 'videos', lesson.id));
+      relink(batch, lessons.filter((l) => l.id !== lesson.id).map((l) => l.id));
+      await batch.commit();
       toast('Lesson deleted.', 'success');
     } catch {
       toast('Could not delete the lesson.', 'error');
@@ -133,13 +157,12 @@ export function LessonManager({ courseId }: { courseId: string }) {
   async function move(index: number, direction: -1 | 1) {
     const target = index + direction;
     if (target < 0 || target >= lessons.length) return;
-    const a = lessons[index];
-    const b = lessons[target];
+    const ids = lessons.map((l) => l.id);
+    [ids[index], ids[target]] = [ids[target], ids[index]];
     try {
-      await Promise.all([
-        updateDoc(doc(db, 'courses', courseId, 'lessons', a.id), { order: target }),
-        updateDoc(doc(db, 'courses', courseId, 'lessons', b.id), { order: index }),
-      ]);
+      const batch = writeBatch(db);
+      relink(batch, ids);
+      await batch.commit();
     } catch {
       toast('Could not reorder lessons.', 'error');
     }
@@ -153,7 +176,7 @@ export function LessonManager({ courseId }: { courseId: string }) {
             Video lessons
           </h2>
           <p className="mt-1 text-[13px] text-slate-500">
-            {lessons.length} lesson{lessons.length === 1 ? '' : 's'} · uploaded to Cloudinary
+            {lessons.length} lesson{lessons.length === 1 ? '' : 's'} · students get one new video a day, in this order
           </p>
         </div>
         {!showForm && (
@@ -282,7 +305,7 @@ export function LessonManager({ courseId }: { courseId: string }) {
             No lessons yet
           </p>
           <p className="mt-1 text-[13px] text-slate-500">
-            Upload your first video lesson — students see it as soon as they are enrolled.
+            Upload your first video lesson — enrolled students get one new video each day.
           </p>
         </div>
       ) : (

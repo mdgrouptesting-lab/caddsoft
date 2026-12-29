@@ -10,16 +10,17 @@ import {
   Clock,
   Globe,
   GraduationCap,
-  Lock,
   PlayCircle,
   ShieldCheck,
   Star,
   Users,
   Video,
 } from 'lucide-react';
-import type { Course, Lesson } from '@/lib/types';
-import { fetchCourseBySlug, fetchFreeLessons, fetchLessons, isEnrolled } from '@/lib/queries';
+import type { Course } from '@/lib/types';
+import { fetchCourseBySlug } from '@/lib/queries';
+import { useCourseVideos } from '@/lib/use-course-videos';
 import { useAuth } from '@/components/providers/AuthProvider';
+import { LessonList, LessonPlayer } from './LessonVideos';
 import { liveHref } from './LiveClasses';
 import { PageHero } from '@/components/site/PageHero';
 import {
@@ -34,9 +35,8 @@ import { formatINR, secondsToClock } from '@/lib/utils';
 export function CourseDetail({ slug }: { slug: string }) {
   const { user } = useAuth();
   const [course, setCourse] = useState<Course | null | undefined>(undefined);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [enrolled, setEnrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const videos = useCourseVideos(course?.id);
+  const { lessons, enrolled, active } = videos;
 
   useEffect(() => {
     let cancelled = false;
@@ -49,21 +49,6 @@ export function CourseDetail({ slug }: { slug: string }) {
       cancelled = true;
     };
   }, [slug]);
-
-  useEffect(() => {
-    if (!course) return;
-    let cancelled = false;
-    (async () => {
-      const member = user ? await isEnrolled(user.uid, course.id).catch(() => false) : false;
-      const list = await (member ? fetchLessons(course.id) : fetchFreeLessons(course.id));
-      if (cancelled) return;
-      setEnrolled(member);
-      setLessons(list);
-    })().catch((err) => console.warn('Could not load lessons:', err));
-    return () => {
-      cancelled = true;
-    };
-  }, [user, course]);
 
   if (course === undefined) return <PageLoader label="Loading course…" />;
 
@@ -91,9 +76,6 @@ export function CourseDetail({ slug }: { slug: string }) {
       ? Math.round(((course.mrp - course.price) / course.mrp) * 100)
       : 0;
 
-  const activeLesson = lessons.find((l) => l.id === activeId) ?? lessons[0];
-  const videoUrl = activeLesson?.videoUrl || course.previewVideoUrl;
-
   const totalSeconds = lessons.reduce((sum, l) => sum + (l.durationSeconds || 0), 0);
 
   return (
@@ -108,25 +90,44 @@ export function CourseDetail({ slug }: { slug: string }) {
         <div className="container grid items-start gap-10 lg:grid-cols-[1fr_380px]">
           {/* -------------------------------------------------------- Main */}
           <div>
-            {videoUrl && (
+            {(videos.loading || lessons.length > 0) && (
               <div id="lesson-video" className="mb-8 scroll-mt-28">
-                <video
-                  key={videoUrl}
-                  src={videoUrl}
-                  poster={course.thumbnailUrl || undefined}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="aspect-video w-full rounded-2xl bg-black shadow-soft"
-                >
-                  Your browser does not support the video tag.
-                </video>
-                <p className="mt-3 text-[14px] font-medium text-slate-700 dark:text-slate-300">
-                  {activeLesson?.title ?? 'Free lesson'}
-                  {!enrolled && ' (free, no sign-in needed)'}
-                </p>
+                <LessonPlayer videos={videos} poster={course.thumbnailUrl || undefined} />
+                {active && (
+                  <p className="mt-3 text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                    {active.title}
+                    {!enrolled && active.isFreePreview && ' (free, no sign-in needed)'}
+                  </p>
+                )}
               </div>
             )}
+
+            {/* The videos come first: they are what a student opens a course for. */}
+            <div className="mb-10">
+              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                Course videos
+              </h2>
+              {lessons.length > 0 ? (
+                <>
+                  <p className="mt-1 text-[14px] text-slate-600 dark:text-slate-400">
+                    One new video opens each day, after you finish the one before it. Videos you have
+                    watched stay open.
+                  </p>
+                  <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/50">
+                    <LessonList
+                      videos={videos}
+                      onSelect={() =>
+                        document.getElementById('lesson-video')?.scrollIntoView({ behavior: 'smooth' })
+                      }
+                    />
+                  </div>
+                </>
+              ) : (
+                <p className="mt-2 text-sm text-slate-500">
+                  {videos.loading ? 'Loading videos…' : 'Videos for this course are being uploaded.'}
+                </p>
+              )}
+            </div>
 
             <div className="flex flex-wrap items-center gap-2">
               <Badge>{course.category}</Badge>
@@ -218,69 +219,6 @@ export function CourseDetail({ slug }: { slug: string }) {
                 </ol>
               </div>
             )}
-
-            {/* Curriculum */}
-            <div className="mt-9">
-              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                Course content
-              </h3>
-              {lessons.length === 0 ? (
-                <p className="mt-3 text-sm text-slate-500">
-                  Lessons for this course are being uploaded. You can still enroll now — they will
-                  appear in your dashboard as soon as they are published.
-                </p>
-              ) : (
-                <ul className="mt-5 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-                  {lessons.map((l, i) => {
-                    const open = enrolled || l.isFreePreview;
-                    return (
-                      <li
-                        key={l.id}
-                        className="flex items-center gap-4 bg-white px-5 py-3.5 dark:bg-slate-900/50"
-                      >
-                        <span className="w-6 shrink-0 text-[12px] font-bold text-slate-400">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                        {open ? (
-                          <PlayCircle size={17} className="shrink-0 text-brand-600" />
-                        ) : (
-                          <Lock size={15} className="shrink-0 text-slate-400" />
-                        )}
-                        <div className="min-w-0 flex-1">
-                          {open ? (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setActiveId(l.id);
-                                document
-                                  .getElementById('lesson-video')
-                                  ?.scrollIntoView({ behavior: 'smooth' });
-                              }}
-                              className="block max-w-full truncate text-left text-[14px] font-medium text-slate-800 hover:text-brand-700 dark:text-slate-200"
-                            >
-                              {l.title}
-                            </button>
-                          ) : (
-                            <p className="truncate text-[14px] font-medium text-slate-800 dark:text-slate-200">
-                              {l.title}
-                            </p>
-                          )}
-                          {l.description && (
-                            <p className="truncate text-[12.5px] text-slate-500">{l.description}</p>
-                          )}
-                        </div>
-                        {l.isFreePreview && !enrolled && <Badge tone="green">Free preview</Badge>}
-                        {l.durationSeconds ? (
-                          <span className="shrink-0 text-[12px] tabular-nums text-slate-500">
-                            {secondsToClock(l.durationSeconds)}
-                          </span>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
           </div>
 
           {/* ------------------------------------------------------ Sidebar */}

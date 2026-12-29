@@ -24,6 +24,7 @@ import type {
   Course,
   Enrollment,
   Lesson,
+  LessonVideo,
   Payment,
   PaymentSettings,
   Program,
@@ -142,23 +143,10 @@ export function watchLessons(courseId: string, cb: (lessons: Lesson[]) => void) 
   );
 }
 
-export async function fetchLessons(courseId: string): Promise<Lesson[]> {
-  if (!isFirebaseConfigured) return [];
-  const snap = await getDocs(
-    query(collection(db, 'courses', courseId, 'lessons'), orderBy('order', 'asc')),
-  );
-  return snap.docs.map((d) => mapDoc<Lesson>(d.id, d.data()));
-}
-
-/** Lessons anyone may watch without signing in. */
-export async function fetchFreeLessons(courseId: string): Promise<Lesson[]> {
-  if (!isFirebaseConfigured) return [];
-  const snap = await getDocs(
-    query(collection(db, 'courses', courseId, 'lessons'), where('isFreePreview', '==', true)),
-  );
-  return snap.docs
-    .map((d) => mapDoc<Lesson>(d.id, d.data()))
-    .sort((a, b) => a.order - b.order);
+/** Refused by the rules while the video is locked for this visitor. */
+export async function fetchLessonVideo(courseId: string, lessonId: string): Promise<LessonVideo | null> {
+  const snap = await getDoc(doc(db, 'courses', courseId, 'videos', lessonId));
+  return snap.exists() ? (snap.data() as LessonVideo) : null;
 }
 
 /* -------------------------------------------------------------- Enrollments */
@@ -175,11 +163,6 @@ export function watchMyEnrollments(userId: string, cb: (list: Enrollment[]) => v
         })) as Enrollment[],
       ),
   );
-}
-
-export async function isEnrolled(userId: string, courseId: string) {
-  const snap = await getDoc(doc(db, 'enrollments', `${userId}_${courseId}`));
-  return snap.exists() && snap.data()?.active === true;
 }
 
 /* ----------------------------------------------------------------- Payments */

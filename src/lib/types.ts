@@ -66,13 +66,19 @@ export interface Lesson {
   courseId: string;
   title: string;
   description?: string;
-  videoUrl: string;
-  videoPublicId?: string;
   durationSeconds?: number;
   order: number;
   isFreePreview?: boolean;
-  resourceUrl?: string;
   createdAt?: number;
+}
+
+/** Kept apart from the lesson, in courses/{id}/videos/{lessonId}: only sent once the video is open. */
+export interface LessonVideo {
+  url: string;
+  publicId?: string;
+  resourceUrl?: string;
+  after: string;             // lesson that must be finished first, '' for the first one
+  free: boolean;             // same as the lesson's isFreePreview
 }
 
 export type PaymentStatus = 'pending' | 'approved' | 'rejected';
@@ -104,7 +110,8 @@ export interface Enrollment {
   paymentId: string;
   active: boolean;
   enrolledAt: number;
-  progress?: Record<string, boolean>;
+  progress?: Record<string, unknown>; // lesson id -> when it was fully watched
+  lastWatched?: string;
 }
 
 export interface PaymentSettings {

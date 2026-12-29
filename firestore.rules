@@ -17,6 +17,35 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
+    // Calendar day in India.
+    function indianDay(time) {
+      return (time + duration.value(330, 'm')).date();
+    }
+
+    // Open when already watched, free, the first one, or when the video before
+    // it was finished on an earlier day.
+    function isOpen(video, lessonId, progress) {
+      return lessonId in progress
+        || video.get('free', false) == true
+        || video.after == ''
+        || (video.after in progress
+            && indianDay(progress[video.after]) < indianDay(request.time));
+    }
+
+    // A student may only add one finished video at a time, stamped with the
+    // server's time, and only a video that is open for them.
+    function isValidProgress(courseId) {
+      let before = resource.data.get('progress', {});
+      let after = request.resource.data.progress;
+      let lesson = request.resource.data.lastWatched;
+      let video = /databases/$(database)/documents/courses/$(courseId)/videos/$(lesson);
+      return after.diff(before).affectedKeys().hasOnly([lesson])
+        && !(lesson in before)
+        && after[lesson] == request.time
+        && exists(video)
+        && isOpen(get(video).data, lesson, before);
+    }
+
     /* ------------------------------------------------------------- users */
     match /users/{uid} {
       allow read: if isSelf(uid) || isAdmin();
@@ -44,19 +73,29 @@ service cloud.firestore {
       allow read: if resource.data.published == true || isAdmin();
       allow create, update, delete: if isAdmin();
 
-      match /lessons/{lessonId} {
-        // A lesson is readable when the viewer is enrolled, when it is a free
-        // preview, or when the viewer is an admin.
-        allow read: if isAdmin()
-          || resource.data.get('isFreePreview', false) == true
-          || (signedIn() && exists(
-               /databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + courseId)
-             )
-             && get(
-               /databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + courseId)
-             ).data.active == true);
+      function isEnrolled() {
+        let path = /databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + courseId);
+        return signedIn() && exists(path) && get(path).data.active == true;
+      }
 
+      // The list of lessons is public, without any video link.
+      match /lessons/{lessonId} {
+        allow read: if isAdmin()
+          || get(/databases/$(database)/documents/courses/$(courseId)).data.published == true;
         allow create, update, delete: if isAdmin();
+      }
+
+      // The video links. An enrolled student gets one new video a day.
+      match /videos/{lessonId} {
+        allow get: if resource.data.get('free', false) == true
+          || isAdmin()
+          || (isEnrolled() && isOpen(
+               resource.data,
+               lessonId,
+               get(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + courseId))
+                 .data.get('progress', {})
+             ));
+        allow list, create, update, delete: if isAdmin();
       }
     }
 
@@ -110,12 +149,14 @@ service cloud.firestore {
       // Only an admin grants access (after verifying the payment).
       allow create: if isAdmin();
 
-      // A student may write nothing but their own lesson progress.
+      // A student may write nothing but the videos they finished.
       allow update: if isAdmin()
         || (signedIn()
             && resource.data.userId == request.auth.uid
+            && resource.data.active == true
             && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['progress']));
+                 .hasOnly(['progress', 'lastWatched'])
+            && isValidProgress(resource.data.courseId));
 
       allow delete: if isAdmin();
     }
