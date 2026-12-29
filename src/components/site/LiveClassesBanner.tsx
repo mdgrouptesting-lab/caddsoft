@@ -8,7 +8,7 @@ export function LiveClassesBanner() {
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8">
         <Link
           href="/courses"
-          className="group relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 px-7 py-12 text-center text-white shadow-lift transition hover:-translate-y-1 sm:px-14 md:flex-row md:text-left"
+          className="group relative isolate flex flex-col items-center gap-8 overflow-hidden md:gap-14 rounded-[2rem] bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 px-7 py-12 text-center text-white shadow-lift transition hover:-translate-y-1 sm:px-14 md:flex-row md:text-left"
         >
           <span
             aria-hidden

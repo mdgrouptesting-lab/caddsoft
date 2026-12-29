@@ -76,7 +76,7 @@ export async function Footer() {
                   {p}
                 </a>
               ))}
-              <p className="mt-1 text-xs text-slate-500">{site.phoneHours}</p>
+              <p className="mt-1 text-xs text-slate-400">{site.phoneHours}</p>
             </div>
           </div>
           <div className="flex gap-3">
@@ -90,11 +90,11 @@ export async function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 border-t border-slate-800 pt-8 text-[12.5px] leading-relaxed text-slate-500">
+        <p className="mt-10 border-t border-slate-800 pt-8 text-[12.5px] leading-relaxed text-slate-400">
           {site.footerNote}
         </p>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
