@@ -24,12 +24,15 @@ service cloud.firestore {
       // A new account may only create its own doc, as a student.
       allow create: if isSelf(uid)
         && request.resource.data.role == 'student'
-        && request.resource.data.uid == uid;
+        && request.resource.data.uid == uid
+        && request.resource.data.get('registrationNo', '') == '';
 
-      // A student may edit their own profile but never their role or blocked flag.
+      // A student may edit their own profile but never their role, blocked flag
+      // or registration number.
       allow update: if (isSelf(uid)
           && request.resource.data.role == resource.data.role
-          && request.resource.data.get('blocked', false) == resource.data.get('blocked', false))
+          && request.resource.data.get('blocked', false) == resource.data.get('blocked', false)
+          && request.resource.data.get('registrationNo', '') == resource.data.get('registrationNo', ''))
         || isAdmin();
 
       allow delete: if isAdmin();
@@ -125,8 +128,20 @@ service cloud.firestore {
 
     /* ------------------------------------------------------ certificates */
     match /certificates/{registrationNo} {
-      allow read: if true;          // public verification page
+      // The verification page opens one certificate by its number. Only an admin
+      // can list them, so nobody can copy every student's details at once.
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    match /certificateTemplates/{templateId} {
+      allow read: if true;          // the designs the verification page fills in
       allow write: if isAdmin();
+
+      match /files/{fileId} {
+        allow get: if true;
+        allow list, write: if isAdmin();
+      }
     }
 
     /* --------------------------------------------------------- enquiries */

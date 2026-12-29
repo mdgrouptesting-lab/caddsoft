@@ -18,7 +18,7 @@ import {
   updateProfile,
   type User,
 } from 'firebase/auth';
-import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
+import { doc, onSnapshot, runTransaction, serverTimestamp, setDoc } from 'firebase/firestore';
 import { auth, db, initAnalytics, isFirebaseConfigured } from '@/lib/firebase';
 import type { UserProfile } from '@/lib/types';
 
@@ -32,6 +32,8 @@ interface AuthContextValue {
     email: string;
     password: string;
     phone?: string;
+    courseId: string;
+    courseName: string;
   }) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -60,9 +62,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       const ref = doc(db, 'users', nextUser.uid);
-      const snap = await getDoc(ref);
-      if (!snap.exists()) {
-        // First sign-in for an account created outside the app.
+      // First sign-in for an account created outside the app. A transaction, so
+      // it can never overwrite the profile that signUp is writing meanwhile.
+      await runTransaction(db, async (tx) => {
+        if ((await tx.get(ref)).exists()) return;
         const seed: Omit<UserProfile, 'createdAt'> = {
           uid: nextUser.uid,
           name: nextUser.displayName || nextUser.email?.split('@')[0] || 'Student',
@@ -70,8 +73,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           role: 'student',
           photoURL: nextUser.photoURL,
         };
-        await setDoc(ref, { ...seed, createdAt: serverTimestamp() });
-      }
+        tx.set(ref, { ...seed, createdAt: serverTimestamp() });
+      }).catch((err) => console.warn('Profile setup:', err?.code || err));
       setLoading(false);
     });
 
@@ -101,11 +104,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email,
       password,
       phone,
+      courseId,
+      courseName,
     }: {
       name: string;
       email: string;
       password: string;
       phone?: string;
+      courseId: string;
+      courseName: string;
     }) => {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(cred.user, { displayName: name });
@@ -114,6 +121,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         name,
         email,
         phone: phone || '',
+        courseId,
+        courseName,
         role: 'student',
         blocked: false,
         createdAt: serverTimestamp(),

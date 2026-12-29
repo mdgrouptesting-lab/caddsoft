@@ -1,14 +1,16 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { doc, updateDoc } from 'firebase/firestore';
-import { Search, ShieldCheck, User, UserX } from 'lucide-react';
+import { Award, Search, ShieldCheck, User, UserX } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { watchStudents } from '@/lib/queries';
 import type { Role, UserProfile } from '@/lib/types';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { useToast } from '@/components/providers/ToastProvider';
 import { Badge, Button, EmptyState, Input, Select, Skeleton } from '@/components/ui';
+import { CourseSelect } from '@/components/ui/CourseSelect';
 import { formatDate, initials } from '@/lib/utils';
 
 export default function AdminStudentsPage() {
@@ -27,7 +29,7 @@ export default function AdminStudentsPage() {
     return people.filter((p) => {
       if (roleFilter !== 'all' && p.role !== roleFilter) return false;
       if (!needle) return true;
-      return [p.name, p.email, p.phone, p.city]
+      return [p.name, p.email, p.phone, p.city, p.courseName, p.registrationNo]
         .filter(Boolean)
         .some((f) => f!.toLowerCase().includes(needle));
     });
@@ -44,6 +46,21 @@ export default function AdminStudentsPage() {
       toast(`${person.name || person.email} is now ${role === 'admin' ? 'an admin' : 'a student'}.`, 'success');
     } catch {
       toast('Could not change the role.', 'error');
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function setCourse(person: UserProfile, course: { id: string; title: string }) {
+    setBusyId(person.uid);
+    try {
+      await updateDoc(doc(db, 'users', person.uid), {
+        courseId: course.id,
+        courseName: course.title,
+      });
+      toast(`${person.name || person.email}: course set to ${course.title}.`, 'success');
+    } catch {
+      toast('Could not set the course.', 'error');
     } finally {
       setBusyId(null);
     }
@@ -76,7 +93,7 @@ export default function AdminStudentsPage() {
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search by name, email, phone or city…"
+            placeholder="Search by name, email, phone, course or registration number…"
             className="pl-10"
           />
         </div>
@@ -122,6 +139,8 @@ export default function AdminStudentsPage() {
                     </Badge>
                   )}
                   {p.blocked && <Badge tone="red">Blocked</Badge>}
+                  {p.role === 'student' && !p.courseId && <Badge tone="amber">No course yet</Badge>}
+                  {p.registrationNo && <Badge tone="green">{p.registrationNo}</Badge>}
                 </div>
                 <p className="mt-0.5 truncate text-[12.5px] text-slate-500">
                   {p.email}
@@ -131,6 +150,26 @@ export default function AdminStudentsPage() {
                 <p className="mt-0.5 text-[11.5px] text-slate-400">
                   Joined {formatDate(p.createdAt)}
                 </p>
+                {p.role === 'student' && (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    <CourseSelect
+                      value={p.courseId || ''}
+                      currentTitle={p.courseName}
+                      onChange={(c) => setCourse(p, c)}
+                      disabled={busyId === p.uid}
+                      className="h-9 w-full max-w-sm py-1 text-[13px]"
+                      aria-label={`Course for ${p.name || p.email}`}
+                    />
+                    {!p.registrationNo && (
+                      <Link
+                        href={`/admin/certificates?student=${p.uid}`}
+                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-600 hover:underline"
+                      >
+                        <Award size={14} /> Issue certificate
+                      </Link>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="flex shrink-0 flex-wrap gap-2">

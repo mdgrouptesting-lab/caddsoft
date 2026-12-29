@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import {
+  Award,
   BookMarked,
   CreditCard,
   Layers,
@@ -45,6 +46,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: 'Courses', href: '/admin/courses', icon: BookMarked },
     { label: 'Payments', href: '/admin/payments', icon: CreditCard, badge: pendingPayments },
     { label: 'Students', href: '/admin/students', icon: Users },
+    { label: 'Certificates', href: '/admin/certificates', icon: Award },
     { label: 'Enquiries', href: '/admin/enquiries', icon: MessageSquare, badge: newEnquiries },
     { label: 'Franchise', href: '/admin/franchise', icon: Store },
     { label: 'Payment Settings', href: '/admin/settings', icon: Settings },

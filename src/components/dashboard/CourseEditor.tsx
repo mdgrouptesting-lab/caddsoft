@@ -6,8 +6,8 @@ import { useRouter } from 'next/navigation';
 import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { ArrowLeft, Eye, Plus, Save } from 'lucide-react';
 import { db } from '@/lib/firebase';
-import type { Course, CourseLevel, Program } from '@/lib/types';
-import { fetchCourseById, watchPrograms } from '@/lib/queries';
+import type { CertificateTemplate, Course, CourseLevel, Program } from '@/lib/types';
+import { fetchCourseById, watchCertificateTemplates, watchPrograms } from '@/lib/queries';
 import { useToast } from '@/components/providers/ToastProvider';
 import { Button, Field, Input, PageLoader, Select, Textarea } from '@/components/ui';
 import { FileUpload } from '@/components/ui/FileUpload';
@@ -35,6 +35,7 @@ const EMPTY = {
   language: 'English / Bengali',
   thumbnailUrl: '',
   certificate: true,
+  certificateTemplate: '',
   published: false,
 };
 
@@ -45,12 +46,14 @@ export function CourseEditor({ courseId }: { courseId: string }) {
 
   const [form, setForm] = useState(EMPTY);
   const [programs, setPrograms] = useState<Program[]>([]);
+  const [templates, setTemplates] = useState<CertificateTemplate[]>([]);
   const [loading, setLoading] = useState(!isNew);
   const [busy, setBusy] = useState(false);
   const [savedId, setSavedId] = useState<string | null>(isNew ? null : courseId);
   const [slugTouched, setSlugTouched] = useState(!isNew);
 
   useEffect(() => watchPrograms(setPrograms), []);
+  useEffect(() => watchCertificateTemplates(setTemplates), []);
 
   useEffect(() => {
     if (isNew) return;
@@ -73,6 +76,7 @@ export function CourseEditor({ courseId }: { courseId: string }) {
           language: c.language || 'English / Bengali',
           thumbnailUrl: c.thumbnailUrl || '',
           certificate: c.certificate ?? true,
+          certificateTemplate: c.certificateTemplate || '',
           published: c.published,
         });
       }
@@ -110,6 +114,7 @@ export function CourseEditor({ courseId }: { courseId: string }) {
       language: form.language,
       thumbnailUrl: form.thumbnailUrl,
       certificate: form.certificate,
+      certificateTemplate: form.certificateTemplate,
       published: form.published,
     };
 
@@ -328,6 +333,30 @@ export function CourseEditor({ courseId }: { courseId: string }) {
                 </span>
               </span>
             </label>
+
+            {form.certificate && (
+              <Field
+                label="Certificate design"
+                required
+                className="mt-4"
+                hint="Students of this course get this design."
+              >
+                <Select
+                  value={form.certificateTemplate}
+                  onChange={(e) => set('certificateTemplate', e.target.value)}
+                  required
+                >
+                  <option value="" disabled>
+                    Choose a design
+                  </option>
+                  {templates.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            )}
 
             <Button type="submit" loading={busy} size="lg" className="mt-5 w-full">
               {!busy && <Save size={16} />}

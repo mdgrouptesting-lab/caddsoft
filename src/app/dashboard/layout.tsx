@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { CreditCard, LayoutDashboard, Library, User } from 'lucide-react';
 import { DashboardShell, type NavLink } from '@/components/dashboard/Shell';
+import { ChooseCourse } from '@/components/dashboard/ChooseCourse';
 import { useAuth } from '@/components/providers/AuthProvider';
 
 const LINKS: NavLink[] = [
@@ -14,7 +15,7 @@ const LINKS: NavLink[] = [
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { isAdmin, loading } = useAuth();
+  const { profile, isAdmin, loading } = useAuth();
   const router = useRouter();
 
   // Admins belong on the admin dashboard, not the student one.
@@ -24,7 +25,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <DashboardShell links={LINKS} title="Student Dashboard">
-      {children}
+      {/* Every student must have a course: accounts made before this was asked choose one here. */}
+      {profile && !isAdmin && !profile.courseId ? <ChooseCourse /> : children}
     </DashboardShell>
   );
 }

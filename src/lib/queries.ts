@@ -20,12 +20,14 @@ import {
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '@/lib/firebase';
 import type {
+  CertificateTemplate,
   Course,
   Enrollment,
   Lesson,
   Payment,
   PaymentSettings,
   Program,
+  StudentCertificate,
   UserProfile,
 } from '@/lib/types';
 
@@ -230,6 +232,54 @@ export async function fetchPaymentSettings(): Promise<PaymentSettings> {
   return snap.exists()
     ? { ...DEFAULT_PAYMENT_SETTINGS, ...(snap.data() as Partial<PaymentSettings>) }
     : DEFAULT_PAYMENT_SETTINGS;
+}
+
+/* ------------------------------------------------------------- Certificates */
+
+/** Registration numbers are document ids, and "/" separates paths in Firestore. */
+export function certificateKey(registrationNo: string) {
+  return registrationNo.trim().toUpperCase().replace(/[\s/]+/g, '-');
+}
+
+export async function fetchCertificate(registrationNo: string): Promise<StudentCertificate | null> {
+  const snap = await getDoc(doc(db, 'certificates', certificateKey(registrationNo)));
+  return snap.exists() ? ({ ...snap.data(), id: snap.id } as StudentCertificate) : null;
+}
+
+/** Admin only: visitors may open a certificate by its number, never list them. */
+export function watchCertificates(cb: (list: StudentCertificate[]) => void) {
+  return listen(collection(db, 'certificates'), (snap) => {
+    const list = snap.docs.map((d) => ({ ...d.data(), id: d.id })) as StudentCertificate[];
+    cb(list.sort((a, b) => b.issuedOn - a.issuedOn));
+  });
+}
+
+export function watchCertificateTemplates(cb: (list: CertificateTemplate[]) => void) {
+  return listen(query(collection(db, 'certificateTemplates'), orderBy('order', 'asc')), (snap) =>
+    cb(snap.docs.map((d) => ({ ...d.data(), id: d.id }) as CertificateTemplate)),
+  );
+}
+
+const designs = new Map<string, Promise<{ template: CertificateTemplate; image: string }>>();
+
+/** A design with its full picture. Kept for the visit, since the picture is large. */
+export function fetchCertificateDesign(id: string) {
+  let design = designs.get(id);
+  if (!design) {
+    design = Promise.all([
+      getDoc(doc(db, 'certificateTemplates', id)),
+      getDoc(doc(db, 'certificateTemplates', id, 'files', 'background')),
+    ]).then(([meta, file]) => {
+      if (!meta.exists() || !file.exists()) throw new Error(`Certificate design "${id}" not found`);
+      return {
+        template: { ...meta.data(), id: meta.id } as CertificateTemplate,
+        image: file.data().data as string,
+      };
+    });
+    design.catch(() => designs.delete(id));
+    designs.set(id, design);
+  }
+  return design;
 }
 
 /* -------------------------------------------------------------------- Users */

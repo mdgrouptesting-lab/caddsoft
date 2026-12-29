@@ -1,57 +1,61 @@
 'use client';
 
-import { useState } from 'react';
-import { doc, getDoc } from 'firebase/firestore';
+import { useCallback, useEffect, useState } from 'react';
 import { BadgeCheck, Search, ShieldAlert } from 'lucide-react';
-import { db } from '@/lib/firebase';
+import { fetchCertificate } from '@/lib/queries';
 import { Button, Field, Input } from '@/components/ui';
 import { CertificateView } from './CertificateView';
 import type { StudentCertificate } from '@/lib/types';
 
-type Result = { state: 'idle' } | { state: 'found'; data: StudentCertificate } | { state: 'missing' };
+type Result =
+  | { state: 'idle' | 'missing' | 'failed' }
+  | { state: 'found'; data: StudentCertificate };
 
 export function VerificationForm() {
   const [regNo, setRegNo] = useState('');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result>({ state: 'idle' });
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    // "/" separates paths in Firestore, so numbers are stored with dashes.
-    const key = regNo.trim().toUpperCase().replace(/[\s/]+/g, '-');
-    if (!key) return;
-
+  const verify = useCallback(async (value: string) => {
+    if (!value.trim()) return;
     setBusy(true);
     setResult({ state: 'idle' });
     try {
-      const snap = await getDoc(doc(db, 'certificates', key));
-      if (snap.exists()) {
-        setResult({
-          state: 'found',
-          data: { id: snap.id, ...(snap.data() as Omit<StudentCertificate, 'id'>) },
-        });
-      } else {
-        setResult({ state: 'missing' });
-      }
+      const data = await fetchCertificate(value);
+      setResult(data ? { state: 'found', data } : { state: 'missing' });
     } catch {
-      setResult({ state: 'missing' });
+      setResult({ state: 'failed' });
     } finally {
       setBusy(false);
     }
-  }
+  }, []);
+
+  // The QR code on a certificate opens this page with the number filled in.
+  useEffect(() => {
+    const fromLink = new URLSearchParams(window.location.search).get('reg');
+    if (fromLink) {
+      setRegNo(fromLink);
+      void verify(fromLink);
+    }
+  }, [verify]);
 
   return (
     <div className="surface p-7 sm:p-9">
-      <form onSubmit={onSubmit} className="space-y-5">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void verify(regNo);
+        }}
+        className="space-y-5">
         <Field
           label="Enter Registration No"
           required
-          hint="The registration number is printed on your certificate, next to the hologram."
+          hint="The registration number is printed on your certificate as Student ID."
         >
           <Input
             value={regNo}
             onChange={(e) => setRegNo(e.target.value)}
-            placeholder="e.g. CSTS-2026-0001"
+            placeholder="e.g. A20260000001"
             className="uppercase"
             required
           />
@@ -94,6 +98,12 @@ export function VerificationForm() {
           )}
           {result.data.valid && <CertificateView certificate={result.data} />}
         </div>
+      )}
+
+      {result.state === 'failed' && (
+        <p role="alert" className="mt-7 text-sm font-medium text-rose-600">
+          We could not check this number just now. Please check your internet connection and try again.
+        </p>
       )}
 
       {result.state === 'missing' && (

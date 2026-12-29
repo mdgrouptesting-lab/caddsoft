@@ -8,6 +8,7 @@ import { FirebaseError } from 'firebase/app';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { useToast } from '@/components/providers/ToastProvider';
 import { Button, Field, Input, PageLoader } from '@/components/ui';
+import { CourseSelect } from '@/components/ui/CourseSelect';
 
 /**
  * Maps a Firebase error to a message for the form. Only the error *code* is
@@ -41,6 +42,7 @@ function RegisterForm() {
   const toast = useToast();
 
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirm: '' });
+  const [course, setCourse] = useState({ id: '', title: '' });
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,6 +56,10 @@ function RegisterForm() {
     e.preventDefault();
     setError(null);
 
+    if (!course.id) {
+      setError('Please choose your course.');
+      return;
+    }
     if (form.password.length < 6) {
       setError('Password must be at least 6 characters.');
       return;
@@ -70,6 +76,8 @@ function RegisterForm() {
         email: form.email.trim(),
         password: form.password,
         phone: form.phone.trim(),
+        courseId: course.id,
+        courseName: course.title,
       });
       // Firebase signs the new user in automatically; sign out so they log in
       // themselves on the login page.
@@ -117,6 +125,10 @@ function RegisterForm() {
             onChange={set('phone')}
             placeholder="10-digit mobile number"
           />
+        </Field>
+
+        <Field label="Course" required hint="Your certificate is made for this course.">
+          <CourseSelect value={course.id} onChange={setCourse} required />
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">

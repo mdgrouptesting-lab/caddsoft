@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { doc, updateDoc } from 'firebase/firestore';
 import { updateProfile } from 'firebase/auth';
 import { KeyRound, Save } from 'lucide-react';
@@ -8,17 +9,20 @@ import { auth, db } from '@/lib/firebase';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { useToast } from '@/components/providers/ToastProvider';
 import { Button, Field, Input, PageLoader } from '@/components/ui';
+import { CourseSelect } from '@/components/ui/CourseSelect';
 import { formatDate, initials } from '@/lib/utils';
 
 export default function ProfilePage() {
   const { user, profile, resetPassword } = useAuth();
   const toast = useToast();
   const [form, setForm] = useState({ name: '', phone: '', city: '' });
+  const [course, setCourse] = useState({ id: '', title: '' });
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (profile) {
       setForm({ name: profile.name || '', phone: profile.phone || '', city: profile.city || '' });
+      setCourse({ id: profile.courseId || '', title: profile.courseName || '' });
     }
   }, [profile]);
 
@@ -36,6 +40,8 @@ export default function ProfilePage() {
         name: form.name.trim(),
         phone: form.phone.trim(),
         city: form.city.trim(),
+        courseId: course.id,
+        courseName: course.title,
       });
       if (auth.currentUser) {
         await updateProfile(auth.currentUser, { displayName: form.name.trim() });
@@ -63,6 +69,17 @@ export default function ProfilePage() {
             Member since {formatDate(profile.createdAt)} · Role:{' '}
             <span className="font-semibold uppercase">{profile.role}</span>
           </p>
+          {profile.registrationNo && (
+            <p className="mt-1 text-[13px] text-slate-600 dark:text-slate-300">
+              Registration No <strong>{profile.registrationNo}</strong> ·{' '}
+              <Link
+                href={`/verification?reg=${encodeURIComponent(profile.registrationNo)}`}
+                className="font-semibold text-brand-600 hover:underline"
+              >
+                Get my certificate
+              </Link>
+            </p>
+          )}
         </div>
       </div>
 
@@ -80,6 +97,20 @@ export default function ProfilePage() {
           </Field>
           <Field label="Phone Number">
             <Input value={form.phone} onChange={set('phone')} type="tel" placeholder="Mobile number" />
+          </Field>
+          <Field
+            label="Course"
+            required
+            className="sm:col-span-2"
+            hint={profile.registrationNo ? 'Your certificate is issued, so this can no longer change.' : undefined}
+          >
+            <CourseSelect
+              value={course.id}
+              currentTitle={course.title}
+              onChange={setCourse}
+              disabled={!!profile.registrationNo}
+              required
+            />
           </Field>
           <Field label="City" className="sm:col-span-2">
             <Input value={form.city} onChange={set('city')} placeholder="e.g. Agartala" />
